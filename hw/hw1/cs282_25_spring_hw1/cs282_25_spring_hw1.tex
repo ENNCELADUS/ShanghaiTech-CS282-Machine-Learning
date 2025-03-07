@@ -1,0 +1,359 @@
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{amsmath}
+\usepackage{amssymb, stmaryrd}
+% \usepackage[tikz]{bclogo}  % Commenting out as package is missing
+\usepackage{graphicx}  % Added for \includegraphics
+\usepackage{ulem}
+
+\newcommand{\universityName}{ShanghaiTech University}
+\newcommand{\courseCode}{CS282 Machine Learning}
+\newcommand{\semesterInfo}{Spring 2025}
+\newcommand{\assignmentName}{Homework 1}
+\newcommand{\dueDate}{Due: 23:59, Mar. 11, 2025}
+
+
+\begin{document}
+	
+	% ==================== first page ====================
+	\begin{titlepage}
+		\centering
+		\vspace*{1.5cm}
+		{\small \textbf{\universityName}} \\
+		\vspace*{2cm}
+		{\Huge \textbf{\courseCode}} \\
+		\vspace*{0.8cm}
+		{\large \textbf{\semesterInfo}} \\
+		\vspace*{0.8cm}
+		{\Large \textbf{\assignmentName}} \\
+		\vspace*{1cm}
+		{\small \textbf{\dueDate}}
+		
+		\vspace{1.5cm}
+		
+		% requirement
+		\begin{itemize}
+			\item Submit your solutions to \textbf{Blackboard}.
+			\item If you want to submit a handwritten version, scan it clearly.
+			\item Late homeworks submitted within 24 hours of the due date will be marked down 25\%. Homeworks submitted more than 24 hours after the due date will not be accepted unless there is a valid reason, such as a medical or family emergency.
+			\item You are required to follow ShanghaiTech's academic honesty policies. You are allowed to discuss problems with other students, but you must write up your solutions by yourselves. You are not allowed to copy materials from other students or from online or published resources. Violating academic honesty can result in serious penalties.
+		\end{itemize}
+		
+	\end{titlepage}
+	
+	% ==================== problem set ====================
+	
+	% ========== problem 1 ==========
+	\clearpage
+	\section*{Problem 1 \small(Learning From Data, Page 17, Exercise 1.7)}
+	Assume that $\mathcal{X} = \{000, 001, \dots, 111\}$, and the training data set $\mathcal{D}$ is $(000, y_0)$, $(001, y_1)$, $\dots$, $(100, y_4)$, evaluate the performance of $g$ on the three	points in $\mathcal{X}$ outside $\mathcal{D}$. To measure the performance, compute how many of the 8 possible target functions agree with $g$ on all three points, on two of them, on one of them, and on none of them.
+	\begin{itemize}
+		\item[(a)] $\mathcal{H}$ has only two hypotheses, one that always returns '$\bullet$' and one that always returns '$\circ$'. The learning algorithm picks the hypothesis that matches the data set the most.
+		\item[(b)] The same $\mathcal{H}$, but the learning algorithm now picks the hypothesis that matches the data set the least.
+		\item[(c)] $\mathcal{H} = \{\mathrm{XOR}\}$ (only one hypothesis which is always picked), where $\mathrm{XOR}$ is defined by $\mathrm{XOR}(x) = \bullet$ if the number of 1's in x is odd and $\mathrm{XOR}(x) = \circ$ if the number is even.
+		\item[(d)] $\mathcal{H}$ contains all possible hypotheses (all Boolean functions on three variables), and the learning algorithm picks the hypothesis that agrees with all training examples, but otherwise disagrees the most with the $\mathrm{XOR}$.
+	\end{itemize}
+	\begin{figure}[ht]
+		\centering
+		\includegraphics[width=\textwidth]{images/p1}
+	\end{figure}
+
+\textbf{Solution:}
+\begin{itemize}
+\item[(a)] 
+In the training data, there are 3 instances of $\bullet$ and 2 instances of $\circ$, so the algorithm selects the hypothesis that always returns $\bullet$.
+
+\begin{center}
+\begin{tabular}{|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+Functions agreeing on 3 points & Functions agreeing on 2 points & Functions agreeing on 1 point \\
+\hline
+$f_8$ & $f_4,f_6,f_7$ & $f_2,f_3,f_5$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\item[(b)] 
+The algorithm selects the hypothesis that always returns $\circ$.
+\begin{center}
+\small
+\begin{tabular}{|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+Functions agreeing on 3 points & Functions agreeing on 2 points & Functions agreeing on 1 point \\
+\hline
+$f_1$ & $f_2,f_3,f_5$ & $f_4,f_6,f_7$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\item[(c)] 
+
+\begin{center}
+\small
+\begin{tabular}{|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+Functions agreeing on 3 points & Functions agreeing on 2 points & Functions agreeing on 1 point \\
+\hline
+$f_2$ & $f_1,f_4,f_6$ & $f_3,f_5,f_8$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\item[(d)] 
+The outcome of the algorithm is as follows:
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$\mathbf{x}$ & $g(\mathbf{x})$  \\
+\hline
+$1 0 1$ & $\bullet$ \\
+$1 1 0$ & $\bullet$ \\
+$1 1 1$ & $\circ$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Therefore, the performance evaluation is as follows:
+
+\begin{center}
+\small
+\begin{tabular}{|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+Functions agreeing on 3 points & Functions agreeing on 2 points & Functions agreeing on 1 point \\
+\hline
+$f_7$ & $f_3,f_5,f_8$ & $f_1,f_4,f_6$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{itemize}
+	
+	% ========== problem 2 ==========
+	\clearpage
+	\section*{Problem 2 \small(Learning From Data, Page 19, Exercise 1.8 \& 1.9)}
+	Consider a 'bin' with red and green marbles, the probability of picking a red marble is $\mu$, and the fraction of red marbles in a sample is $v$.
+	\begin{itemize}
+		\item[(a)] If $\mu = 0.9$, what is the probability that a sample of 10 marbles will have $v \leq 0.1$? \newline
+		[Hints: 1. Use binomial distribution. 2. The answer is a very small number.]\\
+		\item[(b)] If $\mu = 0.9$, use the Hoeffding Inequality to bound the probability that a sample of 10 marbles will have $v \leq 0.1$ and compare the answer to the previous problem.
+	\end{itemize}
+
+\vspace{1cm}
+\textbf{Solution:}
+\begin{itemize}
+\item[(a)] 
+Using the binomial distribution, we need to find the probability of getting 0 or 1 red marbles in a sample of 10 when the probability of a red marble is $\mu = 0.9$.
+$$
+P={10 \choose 0}(0.1)^{10}+{10 \choose 1}(0.1)^{9}(0.9) \approx 9\times 10^{-9}
+$$
+
+\item[(b)] 
+Using the Hoeffding Inequality to bound the probability:
+$$
+\mathbb{P}[|\mu-v|>\epsilon]\leq 2e^{-2\epsilon^2N}
+$$
+
+For our case:
+$$
+\begin{aligned}
+\mathbb{P}[v\leq 0.1] &= \mathbb{P}[0.9-v\geq 0.8]\\
+&= \mathbb{P}[\mu-v\geq 0.8]\\
+&\leq \mathbb{P}[|\mu-v|\geq 0.8]\\
+&\leq 2e^{-2\times 0.8^2\times 10}\\
+&\approx 5.52\times 10^{-6}
+\end{aligned}
+$$
+
+Comparing with part (a), we see that the Hoeffding bound ($5.52\times 10^{-6}$) is looser than the exact probability ($9\times 10^{-9}$), which is expected since Hoeffding provides an upper bound.
+\end{itemize}
+	
+	% ========== problem 3 ==========
+	\clearpage
+	\section*{Problem 3 \small(Learning From Data, Page 26, Exercise 1.12)}
+	A friend comes to you with a learning problem. She says the target function is completely unknown, but she has 4, 000 data points. She is willing to pay you to solve her problem and produce for her a $g$ which approximates $f$. What is the best that you can promise her among the following:
+	\begin{itemize}
+		\item[(a)] After learning you will provide her with a $g$ that you will guarantee approximates $f$ well out of sample.
+		\item[(b)] After learning you will provide her with a $g$, and with high probability the $g$ which you produce will
+		approximate $f$ well out of sample.
+		\item[(c)] One of two things will happen.
+		\begin{itemize}
+			\item[(i)] You will produce a hypothesis $g$;
+			\item[(ii)] You will declare that you failed.
+		\end{itemize}
+		If you do return a hypothesis $g$, then with high probability the $g$ which you produce will approximate well out of sample.
+	\end{itemize}
+
+	\vspace{1cm}
+	\textbf{Solution:}\\
+	The best guarantee we can provide is option (c). This is because, with only 4,000 data points and no prior knowledge of the target function \( f \), there is no way to ensure that every learned hypothesis \( g \) will perform well on unseen data. So the most we can do is to design a learning algorithm that:
+	\begin{itemize}
+		\item[(i)] Either produces a hypothesis \( g \), or
+		\item[(ii)] Declares that it failed to find a suitable \( g \).
+	\end{itemize}
+
+	Moreover, if the algorithm does return a hypothesis \( g \), then with high probability, that hypothesis will generalize well out of sample. This aligns with the typical guarantees provided by learning theory, where one only guarantees performance with high probability when the algorithm succeeds.
+
+	Thus, option (c) is the best promise we can make.
+
+	
+	% ========== problem 4 ==========
+	\clearpage
+	\section*{Problem 4}
+	Consider a sample of 10 marbles drawn independently from a bin that holds red and green marbles. The probability of a red marble is $\mu$. For $\mu = 0.05$, $\mu = 0.5$ and $\mu = 0.8$, compute the probability of getting no red marbles ($v = 0$) in the following cases.
+	\begin{itemize}
+		\item[(a)] We draw only one such sample. Compute the probability that $v = 0$.
+		\item[(b)] We draw 1,000 independent samples. Compute the probability that (at least) one of the samples has $v = 0$.
+		\item[(c)] Repeat (b) for 1,000,000 independent samples.
+	\end{itemize}
+
+	\vspace{1cm}
+	\textbf{Solution:}
+	\begin{itemize}
+		\item[(a)] 
+		\[
+		\begin{aligned}
+		\mu = 0.05: \quad & P(v=0) = (1 - \mu)^{10} = (0.95)^{10} \approx 0.5987, \\
+		\mu = 0.5: \quad & P(v=0) = (1 - \mu)^{10} = (0.5)^{10} = \frac{1}{1024} \approx 0.0009766, \\
+		\mu = 0.8: \quad & P(v=0) = (1 - \mu)^{10} = (0.2)^{10} \approx 1.024 \times 10^{-7}.
+		\end{aligned}
+		\]
+		\item[(b)] The probability that none of the 1,000 samples has $v = 0$ is:
+		\[
+		(1 - P(v=0))^{1000} = (1 - (1 - \mu)^{10})^{1000}
+		\]
+		So the probability that at least one of the samples has $v = 0$ is:
+		\[
+		1 - (1 - P(v=0))^{1000} = 1 - (1 - (1 - \mu)^{10})^{1000}
+		\]
+		Plugging in the values:
+		\[
+		\begin{aligned}
+		\mu = 0.05: \quad & P(\text{at least one } v=0) \approx 1 - (1-0.5987)^{1000} = 1 - (0.4013)^{1000} \approx 1, \\
+		\mu = 0.5: \quad & P(\text{at least one } v=0) \approx 1 - \left(1 - \frac{1}{1024}\right)^{1000} \approx 0.624, \\
+		\mu = 0.8: \quad & P(\text{at least one } v=0) \approx 1 - \left(1 - 1.024 \times 10^{-7}\right)^{1000} \approx 1.024 \times 10^{-4}.
+		\end{aligned}
+		\]
+
+		\item[(c)] 
+		\[
+		P(\text{at least one } v=0) = 1 - \left[1 - (1-\mu)^{10}\right]^{10^6}.
+		\]
+		Plugging in the values:
+		\[
+		\begin{aligned}
+		\mu = 0.05: \quad & P(\text{at least one } v=0) \approx 1 - (0.4013)^{10^6} \approx 1, \\
+		\mu = 0.5: \quad & P(\text{at least one } v=0) \approx 1 - (0.9990234)^{10^6}  \approx 1, \\
+		\mu = 0.8: \quad & P(\text{at least one } v=0) \approx 1 - \left(0.9999998976\right)^{10^6} \approx 0.0975.
+		\end{aligned}
+		\]
+	\end{itemize}
+	
+	% ========== problem 5 ==========
+	\clearpage
+	\section*{Problem 5}
+	Assume that $\mathcal{X} = \{x_1, x_2, \dots, x_N, x_{N+1}, \dots, x_{N+M}\}$ and $\mathcal{Y} = \{-1, +1\}$ with an unknown target function $f: \mathcal{X} \to \mathcal{Y}$. The training data set $\mathcal{D}$ is $(x_1, y_1), \dots, (x_N, y_N)$. Define the \textit{off-training-set} error of a hypothesis $h$ with respect to $f$ by
+	\[E_{Off} (h, f) = \frac{1}{M} \sum_{m=1}^{M} \llbracket h(x_{N+m}) \neq f(x_{N+m})\rrbracket \]
+	\begin{itemize}
+		\item[(a)] Say $f(x) = +1$ for all x and 
+		\[h(x) = \left\{ 
+		\begin{aligned}
+			&+1, \text{ for $x = x_k$ and $k$ is odd and $1 \leq k \leq M+N$}\\ &-1, \text{ otherwise}
+		\end{aligned}\right.\]
+		What is $E_{Off}(h, f)$?
+		\item[(b)] We say that a target function $f$ can 'generate' $\mathcal{D}$ in a noiseless setting if $y_n = f(x_n)$ for all $(x_n, y_n) \in \mathcal{D}$. For a fixed $\mathcal{D}$ of size $N$, how many possible $f: \mathcal{X} \to \mathcal{Y}$ can generate $\mathcal{D}$ in a noiseless setting? 
+		\item[(c)] For a given hypothesis $h$ and an integer $k$ between $0$ and $M$, how many of those $f$ in (b) satisfy $E_{Off} (h, f) = \frac{k}{M}$?
+		\item[(d)] For a given hypothesis $h$, if all those $f$ that generate $\mathcal{D}$ in a noiseless setting are equally likely in probability, what is the expected \textit{off-training-set} error $\mathbb{E}_f[E_{Off}(h, f)]$?
+		\item[(e)] A deterministic algorithm $A$ is defined as a procedure that takes $\mathcal{D}$ as an input, and outputs a hypothesis $h = A(\mathcal{D})$. Argue that for any two deterministic algorithms $A_1$ and $A_2$,
+		\[\mathbb{E}_f[E_{Off}(A_1(\mathcal{D}), f)] = \mathbb{E}_f[E_{Off}(A_2(\mathcal{D}), f)].\]
+	\end{itemize}
+
+	\vspace{1cm}
+	\textbf{Solution:}
+	\begin{itemize}
+		\item[(a)] We have:
+		$$E_{\text{off}}(h,f) = \frac{1}{M}\sum_{m=1}^{M}\llbracket h(x_{N+m}) = -1 \rrbracket$$
+
+		Since $f(x) = +1$ for all $x$ and $h(x) = -1$ for even $k$ where $N+1 \leq k \leq N+M$, we have:
+		$$= \frac{1}{M}\left(\left\lfloor\frac{N+M}{2}\right\rfloor - \left\lfloor\frac{N}{2}\right\rfloor\right)$$
+
+		\item[(b)] In a noiseless setting, there is no error on the training set $\mathcal{D}$, and the values on $\{x_{N+1}, \ldots, x_{N+M}\}$ are arbitrary, with two values at each point, so there are a total of $2^M$ possible functions that can be fitted to $f$.
+
+		\item[(c)] There are $M$ points in total, and there are $k$ points that can be different from the objective function, so there are $C^k_M$ kinds of $f$.
+
+		\item[(d)] Each noiseless $f$ on the training set has the same probability, so these $f$ should have the same probability of being wrong at each point on the test set, so
+		$$\mathbb{E}_f[E_{\text{off}}(h,f)] = \sum_{k=0}^{M}\frac{k}{M}\frac{C^k_M}{2^M}$$
+		$$= \frac{\sum_{k=0}^{M}kC^k_M}{M2^M}$$
+		$$= \frac{\sum_{k=1}^{M}MC^{k-1}_{M-1}}{M2^M}$$
+		$$= \frac{2^{M-1}}{2^M} = \frac{1}{2}$$
+
+		\item[(e)] From (d), we can see that the expected off-training-set error only depends on $M$, not on the specific form of the algorithm. So, for any two deterministic algorithms $A_1$ and $A_2$, $\mathbb{E}_f[E_{\text{off}}(A_1(\mathcal{D}),f)] = \mathbb{E}_f[E_{\text{off}}(A_2(\mathcal{D}),f)]$.
+	\end{itemize}
+
+	
+	% ========== problem 6 ==========
+	\clearpage
+	\section*{Problem 6}
+	This problem investigates how changing the error measure can change the result of the learning process. You	have $N$ data points $y_1 \leq \dots \leq y_N$ and wish to estimate a 'representative' value.
+	\begin{itemize}
+		\item[(a)] If your algorithm is to find the hypothesis $h$ that minimizes the in sample sum of squared deviations,
+		\[E_{in}(h) = \sum_{n=1}^{N} (h - y_n)^2,\]
+		then show that your estimate will be the in sample mean,
+		\[h_{mean} = \frac{1}{N} \sum_{n=1}^{N} y_n.\]
+		\item[(b)] If your algorithm is to find the hypothesis $h$ that minimizes the in samples sum of absolute deviations,
+		\[E_{in}(h) = \sum_{n=1}^{N} |h - y_n|,\]
+		then show that your estimate will be the in sample median $h_{med}$. which is any value for which half the data	points are at most $h_{med}$ and half the data points are at least $h_{med}$·
+		\item[(c)]  Suppose $y_N$ is perturbed to $y_N + \epsilon$, where $\epsilon \to \infty$. So, the single data point $y_N$ becomes an outlier. What happens to your two estimators $h_{mean}$ and $h_{med}$?
+	\end{itemize}
+	
+	\vspace{1cm}
+	\textbf{Solution:}
+	\begin{itemize}
+		\item[(a)] Take the derivative of $E_{in}(h)$ with respect to $h$ and set it equal to zero:
+		\[
+		\frac{d}{dh}E_{in}(h) = \frac{d}{dh}\sum_{n=1}^{N} (h - y_n)^2 = 2\sum_{n=1}^{N}(h - y_n) = 0
+		\]
+
+		Solving for $h$:
+		\[
+		\sum_{n=1}^{N}(h - y_n) = 0
+		\]
+		\[
+		Nh - \sum_{n=1}^{N}y_n = 0
+		\]
+		\[
+		h = h_{mean} = \frac{1}{N}\sum_{n=1}^{N}y_n
+		\]
+
+		The second derivative is $2N > 0$, confirming this is a minimum. Therefore, the $h = h_{mean} = \frac{1}{N}\sum_{n=1}^{N}y_n$ minimizes the sum of squared deviations.
+
+		\item[(b)] 
+		For any value of $h$, we can split the sum into two parts:
+		\[
+		E_{in}(h) = \sum_{y_n < h}(h - y_n) + \sum_{y_n > h}(y_n - h)
+		\]
+
+		Taking the derivative:
+		\[
+		\frac{d}{dh}E_{in}(h) = \text{(number of points where $y_n < h$)} - \text{(number of points where $y_n > h$)}
+		\]
+
+		This derivative equals zero when exactly half the points are below $h$ and half are above $h$, which is precisely the definition of the median. Therefore, $h_{med}$ minimizes the sum of absolute deviations.
+
+		\item[(c)] Effect of an outlier:
+		\begin{itemize}
+			\item For $h_{mean}$: When $y_N$ is replaced with $y_N + \epsilon$ where $\epsilon \to \infty$, the mean becomes:
+			\[
+			h_{mean} = \frac{1}{N}\left(\sum_{n=1}^{N-1}y_n + (y_N + \epsilon)\right) = \frac{1}{N}\sum_{n=1}^{N}y_n + \frac{\epsilon}{N} \to \infty
+			\]
+			The mean is heavily influenced by the outlier and approaches infinity.
+
+			\item For $h_{med}$: The median remains unchanged as long as $N > 2$, because it only depends on the relative ordering of values, not their magnitude. Even as $y_N \to \infty$, it remains the largest value but doesn't affect the middle value(s).
+		\end{itemize}
+
+		This demonstrates why the median is often preferred as a robust statistic in the presence of outliers.
+	\end{itemize}
+
+\end{document}
