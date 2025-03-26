@@ -1,0 +1,199 @@
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{amsmath}
+\usepackage{amssymb, stmaryrd}
+% \usepackage[tikz]{bclogo}
+\usepackage{ulem}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{pdfpages}
+
+\newcommand{\universityName}{ShanghaiTech University}
+\newcommand{\courseCode}{CS282 Machine Learning}
+\newcommand{\semesterInfo}{Spring 2025}
+\newcommand{\assignmentName}{Homework 2}
+\newcommand{\dueDate}{Due: 23:59, Mar. 27, 2025}
+
+
+\begin{document}
+	
+	% ==================== first page ====================
+	\begin{titlepage}
+		\centering
+		\vspace*{1.5cm}
+		{\small \textbf{\universityName}} \\
+		\vspace*{2cm}
+		{\Huge \textbf{\courseCode}} \\
+		\vspace*{0.8cm}
+		{\large \textbf{\semesterInfo}} \\
+		\vspace*{0.8cm}
+		{\Large \textbf{\assignmentName}} \\
+		\vspace*{1cm}
+		{\small \textbf{\dueDate}}
+		
+		\vspace{1.5cm}
+		
+		% requirement
+		\begin{itemize}
+			\item Submit your solutions to \textbf{Blackboard}.
+			\item If you want to submit a handwritten version, scan it clearly.
+			\item Late homeworks submitted within 24 hours of the due date will be marked down 25\%. Homeworks submitted more than 24 hours after the due date will not be accepted unless there is a valid reason, such as a medical or family emergency.
+			\item You are required to follow ShanghaiTech's academic honesty policies. You are allowed to discuss problems with other students, but you must write up your solutions by yourselves. You are not allowed to copy materials from other students or from online or published resources. Violating academic honesty can result in serious penalties.
+		\end{itemize}
+		
+	\end{titlepage}
+	
+	% ==================== problem set ====================
+	
+	% ========== problem 1 ==========
+	\section*{Problem 1 \small(Learning From Data, Page 109, Problem 3.1)}
+	The problem is solved in the jupyter notebook in the next page.
+	\includepdf[pages=-]{prob1.pdf}
+	
+	\newpage
+	% ========== problem 2 ==========
+	\vspace{2em}
+	\section*{Problem 2 \small(Learning From Data, Page 116, Problem 3.18)}
+	Take the feature transform $\phi_2$ in Equation (3.13) as $\phi$. 
+
+	The Equation (3.13) is:
+	\[
+	\Phi_2(\mathbf{x}) = (1, x_1, x_2, x_1^2, x_1 x_2, x_2^2)
+	\]
+
+
+	\begin{enumerate}[label=(\alph*)]
+		\item Show that $d_{vc} (\mathcal{H}_{\phi}) \le 6$ 
+		
+		\item Show that $d_{vc} (\mathcal{H}_{\phi}) >4$. [Hint: Exercise 3.12]
+		
+		\item Give an upper bound on $d_{vc} (\mathcal{H}_{\phi_k})$  for $\mathcal {X} =\mathbb{R}^d$. 
+		
+		\item Define 
+		$$
+		\tilde{\phi_2}:x\to(1,x_1,x_2,x_1+x_2,x_1-x_2,x_1^2,x_1x_2,x_2x_1,x_2^2)\text{ for}\ x\in \mathbb{R}^2
+		$$
+		Argue that $d_{vc} (\mathcal{H}_{\tilde{\phi_2}}) = d_{vc} (\mathcal{H}_{{\phi_2}})$. In other words, while $\tilde{\phi_2}(\mathcal{X})\in \mathbb{R}^9$, $d_{vc} (\mathcal{H}_{\tilde{\phi_2}})\le 6 < 9$. Thus, the dimension of $\phi(\mathcal{X})$ only gives an upper bound of $d_{vc} (\mathcal{H}_{\phi})$, and the exact value of $d_{vc} (\mathcal{H}_{\phi})$ can depend on the components of the transform. 
+	\end{enumerate}
+
+	\vspace{2em}
+	\textbf{Solution:}
+	\begin{enumerate}[label=(\alph*)]
+		\item Since the feature mapping $\phi_2$ produces a 6-dimensional vector, the hypothesis set $\mathcal{H}_\phi$ consists of all linear classifiers in $\mathbb{R}^6$ (where the first coordinate "1" accounts for the bias term). It is a standard fact that a hyperplane in $\mathbb{R}^D$ (with the bias already included) can have VC-dimension at most $D$. Hence, we have
+		\[
+		d_{vc}(\mathcal{H}_{\phi}) \leq 6.
+		\]
+		
+		\item To prove this, we will show that there exists a set of 5 points in $\mathbb{R}^2$ that can be shattered by $\mathcal{H}_\phi$.
+		
+		For any set of 5 points $\{ \mathbf{x}^{(1)},\dots, \mathbf{x}^{(5)} \}$ and any assignment of labels $y^{(i)} \in \{-1, +1\}$ (for $i=1,\dots,5$), consider the requirement that
+		\[
+		\operatorname{sign}\Bigl(\mathbf{w}^T \phi_2(\mathbf{x}^{(i)})\Bigr) = y^{(i)}.
+		\]
+		In fact, if we enforce a slightly stronger condition:
+		\[
+		\mathbf{w}^T \phi_2(\mathbf{x}^{(i)}) = y^{(i)}\quad \text{for } i=1,\dots,5,
+		\]
+		we obtain a system of 5 linear equations in 6 unknowns (the components $w_0, w_1, \dots, w_5$). Since the number of unknowns exceeds the number of equations, a solution exists (for a generic choice of the 5 points) for any assignment of labels. Thus, any dichotomy on 5 points can be realized, meaning
+		\[
+		d_{vc}(\mathcal{H}_{\phi}) \geq 5.
+		\]
+		In particular, this shows that $d_{vc}(\mathcal{H}_{\phi}) > 4$.
+		
+		\item Let $\phi_k$ denote a feature mapping that transforms an input $\mathbf{x}\in\mathbb{R}^d$ into a feature space consisting of (for example) all monomials up to degree $k$. Denote by
+		\[
+		D = \dim\bigl(\phi_k(\mathcal{X})\bigr).
+		\]
+		Then the hypothesis set
+		\[
+		\mathcal{H}_{\phi_k} = \{\, h_{\mathbf{w}}(\mathbf{x}) = \operatorname{sign}(\mathbf{w}^T \phi_k(\mathbf{x})) :\, \mathbf{w}\in \mathbb{R}^D \,\}
+		\]
+		is equivalent to a set of linear classifiers in $\mathbb{R}^D$. Therefore, a standard result is that
+		\[
+		d_{vc}(\mathcal{H}_{\phi_k}) \leq D.
+		\]
+		For the case of polynomial features, it is well known that
+		\[
+		D = {d+k \choose k}.
+		\]
+		Thus, an upper bound on the VC-dimension is given by
+		\[
+		d_{vc}(\mathcal{H}_{\phi_k}) \leq {d+k \choose k}.
+		\]
+		
+		\item We now define the alternative feature transform
+		\[
+		\tilde{\phi}_2(\mathbf{x}) = \Bigl(1,\; x_1,\; x_2,\; x_1+x_2,\; x_1-x_2,\; x_1^2,\; x_1x_2,\; x_2x_1,\; x_2^2\Bigr),
+		\]
+		for $\mathbf{x}\in \mathbb{R}^2$. Although $\tilde{\phi}_2$ maps into $\mathbb{R}^9$, note that some of its components are redundant. In fact, observe that:
+		\[
+		\tilde{w}^T \tilde{\phi}_2(\mathbf{x}) = \tilde{w}_0 + \tilde{w}_1 x_1 + \tilde{w}_2 x_2 + \tilde{w}_3 (x_1+x_2) + \tilde{w}_4 (x_1-x_2) + \tilde{w}_5 x_1^2 + \tilde{w}_6 (x_1x_2) + \tilde{w}_7 (x_2x_1) + \tilde{w}_8 x_2^2.
+		\]
+		Collect the like terms:
+		\[
+		\tilde{w}^T \tilde{\phi}_2(\mathbf{x}) = \tilde{w}_0 + (\tilde{w}_1+\tilde{w}_3+\tilde{w}_4)x_1 + (\tilde{w}_2+\tilde{w}_3-\tilde{w}_4)x_2 + \tilde{w}_5x_1^2 + (\tilde{w}_6+\tilde{w}_7)x_1x_2 + \tilde{w}_8x_2^2.
+		\]
+		Thus, every linear classifier based on $\tilde{\phi}_2$ can be written in the form
+		\[
+		w_0 + w_1 x_1 + w_2 x_2 + w_3 x_1^2 + w_4 x_1x_2 + w_5 x_2^2,
+		\]
+		with the correspondence given by:
+		\[
+		w_0 = \tilde{w}_0,\quad w_1 = \tilde{w}_1+\tilde{w}_3+\tilde{w}_4,\quad w_2 = \tilde{w}_2+\tilde{w}_3-\tilde{w}_4,\quad w_3 = \tilde{w}_5,\quad w_4 = \tilde{w}_6+\tilde{w}_7,\quad w_5 = \tilde{w}_8.
+		\]
+		This shows that there is a one-to-one correspondence between the weight vectors (and thus classifiers) in $\mathcal{H}_{\tilde{\phi}_2}$ and those in $\mathcal{H}_{\phi_2}$. Therefore,
+		\[
+		d_{vc}(\mathcal{H}_{\tilde{\phi}_2}) = d_{vc}(\mathcal{H}_{\phi_2}).
+		\]
+		Even though the mapping $\tilde{\phi}_2$ takes values in $\mathbb{R}^9$, the effective number of independent parameters is only 6, so we have
+		\[
+		d_{vc}(\mathcal{H}_{\tilde{\phi}_2}) \leq 6 < 9.
+		\]
+		This example illustrates that the dimension of the feature space $\phi(\mathcal{X})$ provides only an upper bound on the VC-dimension; the exact value can depend on the specific components of the transform.
+	\end{enumerate}
+
+	
+	% ========== problem 3 ==========
+	\newpage
+	\section*{Problem 3}
+	
+	{\large \textbf{Linear Regression Model for Student Performance
+	Prediction}}
+\vspace{2em}
+
+You are provided with a dataset stored in Excel files. The dataset contains student performance records from multiple assignments and exams. Specifically,
+the first column contains the final score and the rest 9 columns contain numerical scores from various assignments and exams. Two datasets are available:
+\begin{itemize}
+    \item A training set "score\_train.xlsx" to build your model.
+    \item A testing set "score\_test.xlsx" to evaluate your model's performance.
+\end{itemize}
+The final score is computed by the weighted sum of the scores from the assignments and exams, but there may be some erro by the round-off and some recorders' mistakes.
+The task is to predict the final score of students in the test list based on their performance on various assignments and exams from the training data.
+\vspace{2em}
+
+\textbf{In your analysis, include:}
+\begin{itemize}
+    \item \textbf{Train a Linear Regression Model:} Fit a model to predict final scores on training data.  Plot the True vs Predicted Grades figure about the training data, calculate error metrics and show the coefficients of different variables.
+    \item \textbf{Evaluate on the Test Data:}  Show your predicted score on the testing data. 
+\end{itemize}
+
+Here are a few commands that will get you working with Pandas (in Python) for this assignment:
+\begin{verbatim}
+    import pandas as pd
+    df = pd.read_excel('score_train.xlsx')
+    df.head() # Print the first few lines of DataFrame df.
+    df.index # Get the row indices for df.
+    df.columns # Get the column indices.
+    df[''foo''] # Return the column named ''foo''.
+    df.drop(''foo'', axis = 1) # Return all columns except ''foo''.
+    df.values # Return the values as a Numpy array.
+    df[''foo''].values # Grab column foo and convert to Numpy array.
+    df.iloc[:3,:3] # Use numerical indices (like Numpy) to get 3 rows and cols.
+\end{verbatim}
+	
+\includepdf[pages=-]{prob3/prob3.pdf}
+	
+\end{document}
