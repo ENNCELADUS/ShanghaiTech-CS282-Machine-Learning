@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.3.6)  26 MAR 2025 21:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.3.6)  27 MAR 2025 19:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -227,27 +227,34 @@ File: pppdftex.def 2024/01/21 v0.5y Pdfpages driver for pdfTeX (AM)
 \AM@lof@heading=\toks28
 \c@AM@survey=\count285
 \AM@templatesizebox=\box58
+) (/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count286
+\float@exts=\toks29
+\float@box=\box59
+\@float@everytoks=\toks30
+\@floatcapt=\box60
 ) (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count286
-\l__pdf_internal_box=\box59
+\l__color_backend_stack_int=\count287
+\l__pdf_internal_box=\box61
 ) (./cs282_25_spring_hw2.aux)
 \openout1 = `cs282_25_spring_hw2.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 21.
-LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 22.
+LaTeX Font Info:    ... okay on input line 22.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -285,17 +292,17 @@ LaTeX Font Info:    ... okay on input line 21.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count287
+\scratchcounter=\count288
 \scratchdimen=\dimen171
-\scratchbox=\box60
-\nofMPsegments=\count288
-\nofMParguments=\count289
-\everyMPshowfont=\toks29
-\MPscratchCnt=\count290
+\scratchbox=\box62
+\nofMPsegments=\count289
+\nofMParguments=\count290
+\everyMPshowfont=\toks31
+\MPscratchCnt=\count291
 \MPscratchDim=\dimen172
-\MPnumerator=\count291
-\makeMPintoPDFobject=\count292
-\everyMPtoPDFconversion=\toks30
+\MPnumerator=\count292
+\makeMPintoPDFobject=\count293
+\everyMPtoPDFconversion=\toks32
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -312,120 +319,11 @@ Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 )) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-<prob1.pdf, id=10, 597.19106pt x 845.07718pt>
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf>
-Package pdftex.def Info: prob1.pdf  used on input line 54.
-(pdftex.def)             Requested size: 597.1896pt x 845.07512pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf>
-Package pdftex.def Info: prob1.pdf  used on input line 54.
-(pdftex.def)             Requested size: 597.1896pt x 845.07512pt.
-<prob1.pdf, id=13, page=1, 597.19106pt x 845.07718pt>
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 1>
-Package pdftex.def Info: prob1.pdf , page1 used on input line 54.
-(pdftex.def)             Requested size: 597.1896pt x 845.07512pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 1>
-Package pdftex.def Info: prob1.pdf , page1 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
- [1]
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 1>
-Package pdftex.def Info: prob1.pdf , page1 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 1>
-Package pdftex.def Info: prob1.pdf , page1 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 1>
-Package pdftex.def Info: prob1.pdf , page1 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
- [2
-
- <./prob1.pdf>]
-<prob1.pdf, id=70, page=2, 597.19106pt x 845.07718pt>
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 2>
-Package pdftex.def Info: prob1.pdf , page2 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 2>
-Package pdftex.def Info: prob1.pdf , page2 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 2>
-Package pdftex.def Info: prob1.pdf , page2 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
- [3
-
- <./prob1.pdf>]
-<prob1.pdf, id=86, page=3, 597.19106pt x 845.07718pt>
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 3>
-Package pdftex.def Info: prob1.pdf , page3 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 3>
-Package pdftex.def Info: prob1.pdf , page3 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 3>
-Package pdftex.def Info: prob1.pdf , page3 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
- [4
-
- <./prob1.pdf>]
-<prob1.pdf, id=94, page=4, 597.19106pt x 845.07718pt>
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 4>
-Package pdftex.def Info: prob1.pdf , page4 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 4>
-Package pdftex.def Info: prob1.pdf , page4 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 4>
-Package pdftex.def Info: prob1.pdf , page4 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
- [5
-
- <./prob1.pdf>]
-<prob1.pdf, id=125, page=5, 597.19106pt x 845.07718pt>
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 5>
-Package pdftex.def Info: prob1.pdf , page5 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 5>
-Package pdftex.def Info: prob1.pdf , page5 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 5>
-Package pdftex.def Info: prob1.pdf , page5 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
- [6
-
- <./prob1.pdf>]
-<prob1.pdf, id=132, page=6, 597.19106pt x 845.07718pt>
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 6>
-Package pdftex.def Info: prob1.pdf , page6 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 6>
-Package pdftex.def Info: prob1.pdf , page6 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
-File: prob1.pdf Graphic file (type pdf)
-<use prob1.pdf, page 6>
-Package pdftex.def Info: prob1.pdf , page6 used on input line 54.
-(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
- [7
-
- <./prob1.pdf>]
+<prob1/img/prob1.png, id=10, 331.2375pt x 258.9675pt>
+File: prob1/img/prob1.png Graphic file (type png)
+<use prob1/img/prob1.png>
+Package pdftex.def Info: prob1/img/prob1.png  used on input line 57.
+(pdftex.def)             Requested size: 226.48395pt x 177.06763pt.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 60.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -436,143 +334,287 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+stmry on input line 60.
  (/usr/share/texlive/texmf-dist/tex/latex/stmaryrd/Ustmry.fd)
-Overfull \hbox (17.23235pt too wide) in paragraph at lines 99--101
+<prob1/img/generate.png, id=12, 377.9721pt x 381.5856pt>
+File: prob1/img/generate.png Graphic file (type png)
+<use prob1/img/generate.png>
+Package pdftex.def Info: prob1/img/generate.png  used on input line 80.
+(pdftex.def)             Requested size: 226.48395pt x 228.65034pt.
+ [1 <./prob1/img/prob1.png>]
+<prob1/img/pla.png, id=19, 377.9721pt x 381.5856pt>
+File: prob1/img/pla.png Graphic file (type png)
+<use prob1/img/pla.png>
+Package pdftex.def Info: prob1/img/pla.png  used on input line 98.
+(pdftex.def)             Requested size: 181.18439pt x 182.91444pt.
+ [2 <./prob1/img/generate.png> <./prob1/img/pla.png>]
+<prob1/img/linreg.png, id=26, 377.9721pt x 381.5856pt>
+File: prob1/img/linreg.png Graphic file (type png)
+<use prob1/img/linreg.png>
+Package pdftex.def Info: prob1/img/linreg.png  used on input line 110.
+(pdftex.def)             Requested size: 271.7835pt x 274.38042pt.
+ [3 <./prob1/img/linreg.png>]
+Overfull \hbox (17.23235pt too wide) in paragraph at lines 171--173
 \OT1/cmr/m/n/12 we ob-tain a sys-tem of 5 lin-ear equa-tions in 6 un-knowns (the com-po-nents $\OML/cmm/m/it/12 w[]; w[]; [] ; w[]$\OT1/cmr/m/n/12 ).
  []
 
-[8]
+[4]
 
 Package amsmath Warning: Foreign command \atopwithdelims;
 (amsmath)                \frac or \genfrac should be used instead
-(amsmath)                 on input line 120.
+(amsmath)                 on input line 192.
 
 
-Overfull \hbox (22.40161pt too wide) detected at line 134
+Overfull \hbox (22.40161pt too wide) detected at line 206
 [][]\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x\OT1/cmr/m/n/12 ) = [] + []\OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + []\OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + [](\OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 x[]\OT1/cmr/m/n/12 ) + [](\OML/cmm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 x[]\OT1/cmr/m/n/12 ) + []\OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + [](\OML/cmm/m/it/12 x[]x[]\OT1/cmr/m/n/12 ) + [](\OML/cmm/m/it/12 x[]x[]\OT1/cmr/m/n/12 ) + []\OML/cmm/m/it/12 x[]:
  []
 
 
-Overfull \hbox (28.99756pt too wide) detected at line 146
+Overfull \hbox (28.99756pt too wide) detected at line 218
 \OML/cmm/m/it/12 w[] \OT1/cmr/m/n/12 = []\OML/cmm/m/it/12 ;  w[] \OT1/cmr/m/n/12 = [] + [] + []\OML/cmm/m/it/12 ;  w[] \OT1/cmr/m/n/12 = [] + [] \OMS/cmsy/m/n/12 ^^@ []\OML/cmm/m/it/12 ;  w[] \OT1/cmr/m/n/12 = []\OML/cmm/m/it/12 ;  w[] \OT1/cmr/m/n/12 = [] + []\OML/cmm/m/it/12 ;  w[] \OT1/cmr/m/n/12 = []\OML/cmm/m/it/12 :
  []
 
-[9]
-Overfull \hbox (34.85735pt too wide) in paragraph at lines 195--195
+[5]
+Overfull \hbox (34.85735pt too wide) in paragraph at lines 267--267
 []    \OT1/cmtt/m/n/12 df.iloc[:3,:3] # Use numerical indices (like Numpy) to get 3 rows and cols.[] 
  []
 
-<prob3/prob3.pdf, id=157, 614.295pt x 794.97pt>
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf>
-Package pdftex.def Info: prob3/prob3.pdf  used on input line 197.
-(pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf>
-Package pdftex.def Info: prob3/prob3.pdf  used on input line 197.
-(pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<prob3/prob3.pdf, id=160, page=1, 614.295pt x 794.97pt>
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 1>
-Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 197.
-(pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 1>
-Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-[10]
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 1>
-Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 1>
-Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 1>
-Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+[6]
+<prob3/true_vs_predicted.png, id=48, 607.7907pt x 395.3169pt>
+File: prob3/true_vs_predicted.png Graphic file (type png)
+<use prob3/true_vs_predicted.png>
+Package pdftex.def Info: prob3/true_vs_predicted.png  used on input line 306.
+(pdftex.def)             Requested size: 294.42636pt x 191.49924pt.
+<prob3/residual_plot.png, id=49, 616.4631pt x 395.3169pt>
+File: prob3/residual_plot.png Graphic file (type png)
+<use prob3/residual_plot.png>
+Package pdftex.def Info: prob3/residual_plot.png  used on input line 312.
+(pdftex.def)             Requested size: 294.42636pt x 188.80894pt.
+ [7 <./prob3/true_vs_predicted.png>] [8 <./prob3/residual_plot.png>]
+<prob1/prob1.pdf, id=58, 597.19106pt x 845.07718pt>
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf>
+Package pdftex.def Info: prob1/prob1.pdf  used on input line 337.
+(pdftex.def)             Requested size: 597.1896pt x 845.07512pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf>
+Package pdftex.def Info: prob1/prob1.pdf  used on input line 337.
+(pdftex.def)             Requested size: 597.1896pt x 845.07512pt.
+<prob1/prob1.pdf, id=61, page=1, 597.19106pt x 845.07718pt>
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 1>
+Package pdftex.def Info: prob1/prob1.pdf , page1 used on input line 337.
+(pdftex.def)             Requested size: 597.1896pt x 845.07512pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 1>
+Package pdftex.def Info: prob1/prob1.pdf , page1 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+ [9]
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 1>
+Package pdftex.def Info: prob1/prob1.pdf , page1 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 1>
+Package pdftex.def Info: prob1/prob1.pdf , page1 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 1>
+Package pdftex.def Info: prob1/prob1.pdf , page1 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+ [10
+
+ <./prob1/prob1.pdf>]
+<prob1/prob1.pdf, id=118, page=2, 597.19106pt x 845.07718pt>
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 2>
+Package pdftex.def Info: prob1/prob1.pdf , page2 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 2>
+Package pdftex.def Info: prob1/prob1.pdf , page2 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 2>
+Package pdftex.def Info: prob1/prob1.pdf , page2 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
  [11
 
- <./prob3/prob3.pdf>]
-<prob3/prob3.pdf, id=218, page=2, 614.295pt x 794.97pt>
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 2>
-Package pdftex.def Info: prob3/prob3.pdf , page2 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 2>
-Package pdftex.def Info: prob3/prob3.pdf , page2 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 2>
-Package pdftex.def Info: prob3/prob3.pdf , page2 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ <./prob1/prob1.pdf>]
+<prob1/prob1.pdf, id=134, page=3, 597.19106pt x 845.07718pt>
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 3>
+Package pdftex.def Info: prob1/prob1.pdf , page3 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 3>
+Package pdftex.def Info: prob1/prob1.pdf , page3 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 3>
+Package pdftex.def Info: prob1/prob1.pdf , page3 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
  [12
 
- <./prob3/prob3.pdf>]
-<prob3/prob3.pdf, id=223, page=3, 614.295pt x 794.97pt>
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 3>
-Package pdftex.def Info: prob3/prob3.pdf , page3 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 3>
-Package pdftex.def Info: prob3/prob3.pdf , page3 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 3>
-Package pdftex.def Info: prob3/prob3.pdf , page3 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ <./prob1/prob1.pdf>]
+<prob1/prob1.pdf, id=143, page=4, 597.19106pt x 845.07718pt>
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 4>
+Package pdftex.def Info: prob1/prob1.pdf , page4 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 4>
+Package pdftex.def Info: prob1/prob1.pdf , page4 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 4>
+Package pdftex.def Info: prob1/prob1.pdf , page4 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
  [13
 
- <./prob3/prob3.pdf>]
-<prob3/prob3.pdf, id=228, page=4, 614.295pt x 794.97pt>
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 4>
-Package pdftex.def Info: prob3/prob3.pdf , page4 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 4>
-Package pdftex.def Info: prob3/prob3.pdf , page4 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 4>
-Package pdftex.def Info: prob3/prob3.pdf , page4 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ <./prob1/prob1.pdf>]
+<prob1/prob1.pdf, id=174, page=5, 597.19106pt x 845.07718pt>
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 5>
+Package pdftex.def Info: prob1/prob1.pdf , page5 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 5>
+Package pdftex.def Info: prob1/prob1.pdf , page5 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 5>
+Package pdftex.def Info: prob1/prob1.pdf , page5 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
  [14
 
- <./prob3/prob3.pdf>]
-<prob3/prob3.pdf, id=234, page=5, 614.295pt x 794.97pt>
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 5>
-Package pdftex.def Info: prob3/prob3.pdf , page5 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 5>
-Package pdftex.def Info: prob3/prob3.pdf , page5 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
-File: prob3/prob3.pdf Graphic file (type pdf)
-<use prob3/prob3.pdf, page 5>
-Package pdftex.def Info: prob3/prob3.pdf , page5 used on input line 197.
-(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ <./prob1/prob1.pdf>]
+<prob1/prob1.pdf, id=180, page=6, 597.19106pt x 845.07718pt>
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 6>
+Package pdftex.def Info: prob1/prob1.pdf , page6 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 6>
+Package pdftex.def Info: prob1/prob1.pdf , page6 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
+File: prob1/prob1.pdf Graphic file (type pdf)
+<use prob1/prob1.pdf, page 6>
+Package pdftex.def Info: prob1/prob1.pdf , page6 used on input line 337.
+(pdftex.def)             Requested size: 597.21693pt x 845.1138pt.
  [15
 
+ <./prob1/prob1.pdf>]
+<prob3/prob3.pdf, id=190, 614.295pt x 794.97pt>
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf>
+Package pdftex.def Info: prob3/prob3.pdf  used on input line 340.
+(pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf>
+Package pdftex.def Info: prob3/prob3.pdf  used on input line 340.
+(pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
+<prob3/prob3.pdf, id=193, page=1, 614.295pt x 794.97pt>
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 1>
+Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 340.
+(pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 1>
+Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ [16]
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 1>
+Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 1>
+Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 1>
+Package pdftex.def Info: prob3/prob3.pdf , page1 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ [17
+
  <./prob3/prob3.pdf>]
-<prob3/prob3.pdf, id=240, page=6, 614.295pt x 794.97pt>
+<prob3/prob3.pdf, id=251, page=2, 614.295pt x 794.97pt>
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 2>
+Package pdftex.def Info: prob3/prob3.pdf , page2 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 2>
+Package pdftex.def Info: prob3/prob3.pdf , page2 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 2>
+Package pdftex.def Info: prob3/prob3.pdf , page2 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ [18
+
+ <./prob3/prob3.pdf>]
+<prob3/prob3.pdf, id=256, page=3, 614.295pt x 794.97pt>
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 3>
+Package pdftex.def Info: prob3/prob3.pdf , page3 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 3>
+Package pdftex.def Info: prob3/prob3.pdf , page3 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 3>
+Package pdftex.def Info: prob3/prob3.pdf , page3 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ [19
+
+ <./prob3/prob3.pdf>]
+<prob3/prob3.pdf, id=260, page=4, 614.295pt x 794.97pt>
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 4>
+Package pdftex.def Info: prob3/prob3.pdf , page4 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 4>
+Package pdftex.def Info: prob3/prob3.pdf , page4 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 4>
+Package pdftex.def Info: prob3/prob3.pdf , page4 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ [20
+
+ <./prob3/prob3.pdf>]
+<prob3/prob3.pdf, id=266, page=5, 614.295pt x 794.97pt>
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 5>
+Package pdftex.def Info: prob3/prob3.pdf , page5 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 5>
+Package pdftex.def Info: prob3/prob3.pdf , page5 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+File: prob3/prob3.pdf Graphic file (type pdf)
+<use prob3/prob3.pdf, page 5>
+Package pdftex.def Info: prob3/prob3.pdf , page5 used on input line 340.
+(pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
+ [21
+
+ <./prob3/prob3.pdf>]
+<prob3/prob3.pdf, id=272, page=6, 614.295pt x 794.97pt>
 File: prob3/prob3.pdf Graphic file (type pdf)
 <use prob3/prob3.pdf, page 6>
-Package pdftex.def Info: prob3/prob3.pdf , page6 used on input line 197.
+Package pdftex.def Info: prob3/prob3.pdf , page6 used on input line 340.
 (pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
 File: prob3/prob3.pdf Graphic file (type pdf)
 <use prob3/prob3.pdf, page 6>
-Package pdftex.def Info: prob3/prob3.pdf , page6 used on input line 197.
+Package pdftex.def Info: prob3/prob3.pdf , page6 used on input line 340.
 (pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
 File: prob3/prob3.pdf Graphic file (type pdf)
 <use prob3/prob3.pdf, page 6>
-Package pdftex.def Info: prob3/prob3.pdf , page6 used on input line 197.
+Package pdftex.def Info: prob3/prob3.pdf , page6 used on input line 340.
 (pdftex.def)             Requested size: 597.78697pt x 773.60669pt.
- [16
+ [22
 
  <./prob3/prob3.pdf>] 
 enddocument/afterlastpage: lastpage setting LastPage.
@@ -581,24 +623,20 @@ enddocument/afterlastpage: lastpage setting LastPage.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 5496 strings out of 476106
- 83702 string characters out of 5793934
+ 5614 strings out of 476106
+ 86284 string characters out of 5793934
  1935975 words of memory out of 5000000
- 27422 multiletter control sequences out of 15000+600000
+ 27536 multiletter control sequences out of 15000+600000
  567291 words of font info for 71 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  70i,17n,79p,473b,435s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/richard/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on cs282_25_spring_hw2.pdf (17 pages, 578162 bytes).
+Output written on cs282_25_spring_hw2.pdf (23 pages, 773660 bytes).
 PDF statistics:
- 303 PDF objects out of 1000 (max. 8388607)
- 156 compressed objects within 2 object streams
+ 335 PDF objects out of 1000 (max. 8388607)
+ 170 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 91 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 121 words of extra memory for PDF output out of 10000 (max. 10000000)
 

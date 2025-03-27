@@ -10,6 +10,7 @@
 \usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{pdfpages}
+\usepackage{float}
 
 \newcommand{\universityName}{ShanghaiTech University}
 \newcommand{\courseCode}{CS282 Machine Learning}
@@ -50,9 +51,80 @@
 	
 	% ========== problem 1 ==========
 	\section*{Problem 1 \small(Learning From Data, Page 109, Problem 3.1)}
-	The problem is solved in the jupyter notebook in the next page.
-	\includepdf[pages=-]{prob1.pdf}
-	
+	Consider the double semi-circle toy learning task below.
+
+	\begin{center}
+	\includegraphics[width=0.5\textwidth]{prob1/img/prob1.png}
+	\end{center}
+
+	There are two semi-circles of width $thk$ with inner radius $rad$, separated by $sep$ as shown (red is $-1$ and blue is $+1$). The center of the top semi-circle is aligned with the middle of the edge of the bottom semi-circle. This task is linearly separable when $sep \ge 0$, and not so for $sep < 0$. 
+
+	Set:
+	\[
+	rad = 10, \quad thk = 5, \quad sep = 5
+	\]
+	Then, generate 2,000 examples uniformly, which means you will have approximately 1,000 examples for each class.
+
+	\begin{enumerate}
+		\item[(a)] Run the Perceptron Learning Algorithm (PLA) starting from $w = 0$ until it converges. Plot the data and the final hypothesis.
+		
+		\item[(b)] Repeat part (a) using linear regression (for classification) to obtain $w$. Explain your observations.
+	\end{enumerate}
+
+	\section*{Solution}
+
+	\subsection*{Data Generation}
+	We generate 2,000 examples uniformly from two semi-circles using parametric equations.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{prob1/img/generate.png}
+		\caption{Generated data}
+	\end{figure}
+
+	\subsection*{(a) Perceptron Learning Algorithm (PLA)}
+	We implement the PLA starting from $\mathbf{w} = \mathbf{0}$ and iteratively update the weight vector by selecting misclassified points. The algorithm continues until all points are correctly classified.
+
+	The final weight vector obtained from PLA is:
+	\[
+	\mathbf{w}_{\text{PLA}} = [ 7.         , 0.34186401, 38.25517895]
+	\]
+	This weight vector defines the decision boundary that separates the two classes. The boundary is given by the equation:
+	\[
+	7.0 + 0.34186401x + 38.25517895y = 0
+	\]
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{prob1/img/pla.png}
+		\caption{PLA: Final hypothesis and classified dataset}
+	\end{figure}
+
+	\subsection*{(b) Linear Regression for Classification}
+	The weight vector obtained from linear regression is:
+	\[
+	\mathbf{w}_{\text{linear regression}} = [ 0.27309934, -0.00879421,  0.07926093]
+	\]
+
+	\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{prob1/img/linreg.png}
+	\caption{Linear Regression: Final hypothesis and classified dataset}
+	\end{figure}
+
+	This weight vector defines the decision boundary that separates the two classes. The boundary is given by the equation:
+	\[
+	0.27309934 - 0.00879421x + 0.07926093y = 0
+	\]
+
+	\subsection*{Observations}
+	\begin{itemize}
+		\item \textbf{PLA}: The algorithm finds a separating hyperplane through iterative updates based on misclassified points. The decision boundary just barely separates the two classes, as evidenced by the weight vector components.
+		
+		\item \textbf{Linear Regression}: By minimizing the squared error, this method finds a different decision boundary that may have a larger margin between classes. The resulting classifier still performs well since the data is linearly separable.
+		
+		\item Both methods successfully separate the classes because $sep = 5 > 0$, making the problem linearly separable. However, they achieve this separation through different optimization objectives: PLA focuses on classification correctness, while linear regression minimizes squared error.
+	\end{itemize}
+
 	\newpage
 	% ========== problem 2 ==========
 	\vspace{2em}
@@ -193,7 +265,78 @@ Here are a few commands that will get you working with Pandas (in Python) for th
     df[''foo''].values # Grab column foo and convert to Numpy array.
     df.iloc[:3,:3] # Use numerical indices (like Numpy) to get 3 rows and cols.
 \end{verbatim}
-	
+
+\vspace{2em}
+\textbf{Analysis:}
+\subsection*{Train a Linear Regression Model}
+
+We trained a linear regression model using 130 training examples to predict students' final scores based on the following features: Exam, HW1--HW5, Q1, Q2, and Bonus.
+
+After fitting the model, we evaluated its performance on the training data. The predicted scores were compared with the actual scores, and the following metrics were obtained:
+
+\begin{itemize}
+    \item Mean Squared Error (MSE): 7.0648
+    \item Root Mean Squared Error (RMSE): 2.6580
+    \item Mean Absolute Error (MAE): 1.6261
+    \item Coefficient of Determination ($R^2$): 0.9455
+\end{itemize}
+
+The coefficients of the linear model (sorted by importance) are shown below:
+
+\begin{center}
+\begin{tabular}{l|r}
+\textbf{Feature} & \textbf{Coefficient} \\
+\hline
+Exam  & 0.5006 \\
+Q2    & 0.4518 \\
+Bonus & 0.3203 \\
+Q1    & 0.2042 \\
+HW5   & 0.1057 \\
+HW4   & 0.0881 \\
+HW2   & 0.0695 \\
+HW1   & 0.0604 \\
+HW3   & 0.0582 \\
+\end{tabular}
+\end{center}
+
+The intercept of the model is approximately 3.1174.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{prob3/true_vs_predicted.png}
+\caption{True vs Predicted Final Scores (Training Data)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{prob3/residual_plot.png}
+\caption{Residual Plot (Training Data)}
+\end{figure}
+
+\subsection*{Evaluate on the Test Data}
+
+We evaluated the trained model on a separate test set of 5 students. The predicted final scores are as follows:
+
+\begin{center}
+\begin{tabular}{c|r}
+\textbf{Student Index} & \textbf{Predicted Final Score} \\
+\hline
+0 & 57.06 \\
+1 & 76.27 \\
+2 & 55.54 \\
+3 & 59.77 \\
+4 & 59.66 \\
+\end{tabular}
+\end{center}
+
+The predictions align well with expected performance and confirm the generalization ability of the trained model.
+
+\newpage
+\section*{Appendix}
+\subsection*{Problem 1}
+\includepdf[pages=-]{prob1/prob1.pdf}
+
+\subsection*{Problem 3}
 \includepdf[pages=-]{prob3/prob3.pdf}
 	
 \end{document}
