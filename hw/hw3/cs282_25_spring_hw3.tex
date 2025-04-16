@@ -1,0 +1,412 @@
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{amsmath}
+\usepackage{amssymb, stmaryrd}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}  % for \includegraphics
+\usepackage{pdfpages} % for \includepdf
+
+% Additional math packages and definitions
+\usepackage{mathrsfs}  % for mathcal
+\usepackage{amsthm}    % for theorems and proofs
+
+% Custom command definitions
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Dm}{\mathcal{D}^-}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ecv}{E_{\text{cv}}}
+\newcommand{\Ein}{E_{\text{in}}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\dvc}{d_{\text{VC}}}
+
+\newcommand{\universityName}{ShanghaiTech University}
+\newcommand{\courseCode}{CS282 Machine Learning}
+\newcommand{\semesterInfo}{Spring 2025}
+\newcommand{\assignmentName}{Homework 3}
+\newcommand{\dueDate}{Due: 23:59, Apr. 17, 2025}
+
+
+\begin{document}
+	
+	% ==================== first page ====================
+	\begin{titlepage}
+		\centering
+		\vspace*{1.5cm}
+		{\small \textbf{\universityName}} \\
+		\vspace*{2cm}
+		{\Huge \textbf{\courseCode}} \\
+		\vspace*{0.8cm}
+		{\large \textbf{\semesterInfo}} \\
+		\vspace*{0.8cm}
+		{\Large \textbf{\assignmentName}} \\
+		\vspace*{1cm}
+		{\small \textbf{\dueDate}}
+		
+		\vspace{1.5cm}
+		
+		% requirement
+		\begin{itemize}
+			\item Submit your solutions to \textbf{Blackboard} in a pdf with used codes in the appendix.
+			\item If you want to submit a handwritten version, scan it clearly.
+			\item Late homeworks submitted within 24 hours of the due date will be marked down 25\%. Homeworks submitted more than 24 hours after the due date will not be accepted unless there is a valid reason, such as a medical or family emergency.
+			\item You are required to follow ShanghaiTech's academic honesty policies. You are allowed to discuss problems with other students, but you must write up your solutions by yourselves. You are not allowed to copy materials from other students or from online or published resources. Violating academic honesty can result in serious penalties.
+		\end{itemize}
+		
+	\end{titlepage}
+	
+	% ==================== problem set ====================
+	
+	% ========== problem 1 ==========
+	\clearpage
+	\section*{Problem 1 }
+	\begin{itemize}
+		\item[(a)] {\bf Learning From Data, Section 8-SVM, Page 46, Problem 8.2}
+		
+		\textbf{Problem 8.2} Consider a data set with three data points in $\mathbb{R}^2$:
+		\[
+		\mathbf{X} = \begin{bmatrix} 
+		0 & 0 \\
+		0 & -1 \\
+		-2 & 0
+		\end{bmatrix}, \quad
+		\mathbf{y} = \begin{bmatrix}
+		-1 \\
+		-1 \\
+		+1
+		\end{bmatrix}
+		\]
+		Manually solve (8.4) to get the optimal hyperplane $(b^*, \mathbf{w}^*)$ and its margin.
+		\item[(b)] {\bf Learning From Data, Section 8-SVM, Page 47, Problem 8.4}
+		
+		\textbf{Problem 8.4} Set up the dual problem for the toy data set in Exercise 8.2. Then, solve the dual problem and compute $\alpha^*$, the optimal Lagrange multipliers.
+		
+		\item[(c)] {\bf Point out which points are support vectors in the above two problems.}
+	\end{itemize}
+	
+	\vspace{2em}
+	\textbf{Solution:}
+	\begin{enumerate}[label=(\alph*)]
+    \item 
+
+    Minimize $\frac{1}{2} ||\mathbf{w}||^2$ subject to $y_n (\mathbf{w}^T \mathbf{x}_n + b) \ge 1$.
+    The constraints are:
+    \begin{align*}
+        -b &\ge 1 \quad &(n=1) \\
+        -(-w_2 + b) &\ge 1 \implies w_2 - b \ge 1 \quad &(n=2) \\
+        +(-2w_1 + b) &\ge 1 \implies -2w_1 + b \ge 1 \quad &(n=3)
+    \end{align*}
+    This leads to:
+    \begin{itemize}
+        \item $b = -1$
+        \item $w_2 - (-1) = 1 \implies w_2 = 0$
+        \item $-2w_1 + (-1) = 1 \implies -2w_1 = 2 \implies w_1 = -1$
+    \end{itemize}
+    The optimal solution is $\mathbf{w}^* = \begin{bmatrix} -1 \\ 0 \end{bmatrix}$ and $b^* = -1$.
+    The margin is $M = \frac{1}{||\mathbf{w}^*||} = \frac{1}{\sqrt{(-1)^2 + 0^2}} = 1$.
+
+    \item
+
+    The dual problem is to maximize the Lagrangian:
+    \[
+    L_D(\boldsymbol{\alpha}) = \sum_{n=1}^3 \alpha_n - \frac{1}{2} \sum_{n=1}^3 \sum_{m=1}^3 \alpha_n \alpha_m y_n y_m \mathbf{x}_n^T \mathbf{x}_m
+    \]
+    subject to the constraints:
+    \[
+    \alpha_n \ge 0 \quad \text{and} \quad \sum_{n=1}^3 \alpha_n y_n = 0
+    \]
+
+    First, we handle the equality constraint:
+    \[
+    -\alpha_1 - \alpha_2 + \alpha_3 = 0 \implies \alpha_3 = \alpha_1 + \alpha_2
+    \]
+
+    Next, we compute the dot products between data points:
+    \[
+    \mathbf{x}_1^T\mathbf{x}_1 = 0, \quad \mathbf{x}_2^T\mathbf{x}_2 = 1, \quad \mathbf{x}_3^T\mathbf{x}_3 = 4
+    \]
+    All other dot products are 0.
+
+    The quadratic term simplifies to:
+    \[
+    \sum_{n=1}^3 \sum_{m=1}^3 \alpha_n \alpha_m y_n y_m \mathbf{x}_n^T \mathbf{x}_m = \alpha_2^2(1) + \alpha_3^2(4)
+    \]
+
+    Substituting $\alpha_3 = \alpha_1 + \alpha_2$ into the objective:
+    \[
+    L_D(\alpha_1, \alpha_2) = 2\alpha_1 + 2\alpha_2 - \frac{1}{2}\alpha_2^2 - 2(\alpha_1 + \alpha_2)^2
+    \]
+
+    Taking partial derivatives and setting them to zero:
+    \begin{align*}
+        \frac{\partial L_D}{\partial \alpha_1} &= -4\alpha_1 - 4\alpha_2 + 2 = 0 \implies 2\alpha_1 + 2\alpha_2 = 1 \\
+        \frac{\partial L_D}{\partial \alpha_2} &= -4\alpha_1 - 5\alpha_2 + 2 = 0 \implies 4\alpha_1 + 5\alpha_2 = 2
+    \end{align*}
+
+    Solving this system of equations gives:
+    \[
+    \alpha_1 = \frac{1}{2}, \quad \alpha_2 = 0, \quad \alpha_3 = \frac{1}{2}
+    \]
+
+    Therefore, the optimal Lagrange multipliers are:
+    \[
+    \boldsymbol{\alpha}^* = \begin{bmatrix} 1/2 \\ 0 \\ 1/2 \end{bmatrix}
+    \]
+
+    \item
+
+    Support vector correspond to points with $\alpha_n^* > 0$.
+
+    Here, $\alpha_1^* = 1/2 > 0$ and $\alpha_3^* = 1/2 > 0$.
+
+    So the support vectors are $\mathbf{x}_1 = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ and $\mathbf{x}_3 = \begin{bmatrix} -2 \\ 0 \end{bmatrix}$.
+	\end{enumerate}
+
+	% ========== problem 2 ==========
+	\newpage
+	\section*{Problem 2}
+	\begin{itemize}
+		\item[(a)] {\bf Learning From Data, Section 8-SVM, Page 49, Problem 8.9}
+		
+		\textbf{Problem 8.9} Prove that for the separable case, if you remove a data point that is not a support vector, then the maximum margin classifier does not change. You may use the following steps as a guide. Let $g$ be the maximum margin classifier for all the data, and $g^-$ the maximum margin classifier after removal of a data point that is not a support vector.
+		\begin{enumerate}[label=(\alph*)]
+			\item Show that $g$ is a separator for $\mathcal{D}^-$, the data minus the non-support vector.
+			\item Show that the maximum margin classifier is unique.
+			\item Show that if $g^-$ has larger margin than $g$ on $\mathcal{D}^-$, then it also has larger margin on $\mathcal{D}$, a contradiction. Hence, conclude that $g$ is the maximum margin separator for $\mathcal{D}^-$.
+		\end{enumerate}
+
+		\item[(b)] {\bf Learning From Data, Section 8-SVM, Page 49, Problem 8.10}
+		
+		\textbf{Problem 8.10} An essential support vector is one whose removal from the data set changes the maximum margin separator. For the separable case, show that there are at most $d + 1$ essential support vectors. Hence, show that for the separable case,
+		\[
+		E_{\text{cv}} \leq \frac{d+1}{N}.
+		\]
+
+		\item[(c)] {\bf Learning From Data, Section 8-SVM, Page 53, Problem 8.17(a)}
+		
+		\textbf{Problem 8.17} Suppose we use "SRM" to select among an arbitrary set of models $\mathcal{H}_1,\ldots,\mathcal{H}_M$ with $d_{\text{VC}}(\mathcal{H}_{m+1}) > d_{\text{VC}}(\mathcal{H}_m)$ (as opposed to a structure in which the additional condition $\mathcal{H}_m \subset \mathcal{H}_{m+1}$ holds).
+		\begin{enumerate}[label=(\alph*)]
+			\item Is it possible for $E_{\text{in}}(\mathcal{H}_m) < E_{\text{in}}(\mathcal{H}_{m+1})$?
+		\end{enumerate}
+	\end{itemize}
+	
+	\vspace{2em}
+	\textbf{Solution:}
+	\begin{enumerate}[label=(\alph*)] 
+    \item % Problem 8.9 Explanation
+    Let $g=(\mathbf{w}, b)$ be the max-margin classifier for the full dataset $\mathcal{D}$, and $g^-$ the classifier after removing a non-support vector $\mathbf{x}_k$ to get dataset $\mathcal{D}^-$.
+
+    \begin{enumerate}[label=(\roman*)] % Using roman numerals for sub-parts
+        \item The original boundary $g$ correctly separates all points in $\mathcal{D}$. Since only $\mathbf{x}_k$ was removed, $g$ certainly still separates the remaining points in $\mathcal{D}^-$ (the condition $y_n(\mathbf{w}^T \mathbf{x}_n + b) \ge 1$ still holds for them). So, $g$ is a valid separator for $\mathcal{D}^-$.
+
+        \item Finding the maximum margin hyperplane involves solving a strictly convex optimization problem. For separable data, this process yields a unique optimal boundary $(\mathbf{w}^*, b^*)$.
+
+        \item Let's compare the margins: $M = \frac{1}{||\mathbf{w}||}$ for $g$ and $M^- = \frac{1}{||\mathbf{w}^-||}$ for $g^-$. Since $g$ is a valid separator for $\mathcal{D}^-$ (from part i), the optimal margin $M^-$ must be at least as good as $M$, so $M^- \ge M$.
+        Now, assume for contradiction that $g^-$ achieved a strictly better margin, $M^- > M$. This implies $||\mathbf{w}^-|| < ||\mathbf{w}||$. If this were true, consider $g^-$ applied to the original dataset $\mathcal{D}$. It handles points in $\mathcal{D}^-$ with margin $M^-$. The removed point $\mathbf{x}_k$ was already well beyond the original margin $M$. If $g^-$ could separate all points in $\mathcal{D}$ (including $\mathbf{x}_k$) with this larger margin $M^- > M$, it would contradict the fact that $g$ was the maximum margin classifier for $\mathcal{D}$.
+        This contradiction means our assumption ($M^- > M$) was wrong. Therefore, we must have $M^- = M$. Given the uniqueness of the max-margin solution (part ii), if the margins are equal, the classifiers must be identical: $g^- = g$.
+        Conclusion: Removing a non-support vector doesn't change the maximum margin boundary; these points weren't defining its location.
+    \end{enumerate}
+
+    \item % Problem 8.10 Explanation
+    An 'essential' support vector is one whose removal does change the optimal boundary $(\mathbf{w}^*, b^*)$. This boundary is determined by the points lying exactly on the margin ($y_n(\mathbf{w}^{*T} \mathbf{x}_n + b^*) = 1$). The essential SVs are those whose equations are critically necessary to define the specific $(\mathbf{w}^*, b^*)$.
+
+    If our data is in $\mathbb{R}^d$, the vector defining the hyperplane $(\mathbf{w}^*, b^*)$ lives in $\mathbb{R}^{d+1}$. Finding this vector is like solving a system of linear equations derived from the essential SVs. Generally, you need at most $d+1$ independent equations to uniquely determine a solution in a $(d+1)$-dimensional space. Thus, there can be at most $d+1$ essential support vectors.
+
+    Now consider the leave-one-out cross-validation error, $E_{\text{cv}} = \frac{1}{N} \sum_{n=1}^N e_n$. An error $e_n=1$ occurs only if removing point $\mathbf{x}_n$ changes the learned boundary ($g^{-n}$) such that $g^{-n}$ then misclassifies $\mathbf{x}_n$. This boundary change only happens if $\mathbf{x}_n$ was an essential support vector. If $\mathbf{x}_n$ wasn't essential, removing it doesn't change the boundary, $g^{-n} = g$, and $g$ classifies $\mathbf{x}_n$ correctly (satisfies the margin constraint), making $e_n=0$.
+
+    Since errors ($e_n=1$) only happen for the essential SVs, and there are at most $d+1$ of them:
+    \[
+    \text{Total errors} = \sum_{n=1}^N e_n \leq (\text{Number of essential SVs}) \leq d+1
+    \]
+    The average error is therefore bounded:
+    \[
+    E_{\text{cv}} = \frac{1}{N} \sum_{n=1}^N e_n \leq \frac{d+1}{N}.
+    \]
+
+    \item % Problem 8.17(a) Explanation
+    Yes, it's possible for a simpler model $\mathcal{H}_m$ (lower $d_{\text{VC}}$) to have a lower in-sample error $E_{\text{in}}$ than a more complex model $\mathcal{H}_{m+1}$ (higher $d_{\text{VC}}$), provided the models are not nested ($\mathcal{H}_m \not\subset \mathcal{H}_{m+1}$).
+
+    Think of $d_{\text{VC}}$ as measuring the potential complexity of a model family, while $E_{\text{in}}$ measures actual performance on our specific training data $\mathcal{D}$. If the model families aren't nested, the more complex $\mathcal{H}_{m+1}$ might have greater overall power but could lack the specific function (which happens to be in $\mathcal{H}_m$) that fits our particular training set best. The simpler $\mathcal{H}_m$ might just get "lucky" and contain a hypothesis that aligns perfectly with our data, performing better in-sample than any hypothesis within the more complex $\mathcal{H}_{m+1}$.
+
+    \end{enumerate}
+  	
+  	% ========== problem 3 ==========
+  	\newpage
+  	\section*{Problem 3}
+  	{\bf Learning From Data, Section 8-SVM, Page 51, Problem 8.14}
+
+  	The kernel trick can be used with any model as long as fitting the data and the final hypothesis only require the computation of dot-products in the $\mathcal{Z}$-space. Suppose you have a kernel $K$, so
+  	\[
+  	\Phi(\mathbf{x})^T\Phi(\mathbf{x}') = K(\mathbf{x},\mathbf{x}').
+  	\]
+
+  	Let $Z$ be the data in the $\mathcal{Z}$-space. The pseudo-inverse algorithm for regularized regression computes optimal weights $\tilde{\mathbf{w}}^*$ (in the $\mathcal{Z}$-space) that minimize
+  	\[
+  	E_{\text{aug}}(\tilde{\mathbf{w}}) = ||Z\tilde{\mathbf{w}} - \mathbf{y}||^2 + \lambda\tilde{\mathbf{w}}^T\tilde{\mathbf{w}}.
+  	\]
+
+  	The final hypothesis is $g(\mathbf{x}) = \text{sign}(\tilde{\mathbf{w}}^T\Phi(\mathbf{x}))$. Using the representor theorem, the optimal solution can be written $\tilde{\mathbf{w}}^* = \sum_{n=1}^N \beta_n^*\mathbf{z}_n = Z^T\boldsymbol{\beta}^*$
+
+  	\begin{enumerate}[label=(\alph*)]
+  		\item Show that $\boldsymbol{\beta}^*$ minimizes
+  		\[
+  		E(\boldsymbol{\beta}) = ||K\boldsymbol{\beta} - \mathbf{y}||^2 + \lambda\boldsymbol{\beta}^T K\boldsymbol{\beta},
+  		\]
+  		where $K$ is the $N \times N$ Kernel-Gram matrix with entries $K_{ij} = K(\mathbf{x}_i, \mathbf{x}_j)$.
+
+  		\item Show that $K$ is symmetric.
+
+  		\item Show that the solution to the minimization problem in part (a) is:
+  		\[
+  		\boldsymbol{\beta}^* = (K + \lambda I)^{-1}\mathbf{y}.
+  		\]
+  		Can $\boldsymbol{\beta}^*$ be computed without ever 'visiting' the $\mathcal{Z}$-space?
+
+  		\item Show that the final hypothesis is
+  		\[
+  		g(\mathbf{x}) = \text{sign}\left(\sum_{n=1}^N \beta_n^* K(\mathbf{x}_n,\mathbf{x})\right).
+  		\]
+  	\end{enumerate}
+
+	\vspace{1em}
+	\textbf{Solution:}
+  	\begin{enumerate}[label=(\alph*)]
+		\item Substitute $\tilde{\mathbf{w}} = Z^T\boldsymbol{\beta}$ into $E_{\text{aug}}(\tilde{\mathbf{w}})$.
+		\begin{align*}
+			E_{\text{aug}}(Z^T\boldsymbol{\beta}) &= ||Z(Z^T\boldsymbol{\beta}) - \mathbf{y}||^2 + \lambda(Z^T\boldsymbol{\beta})^T(Z^T\boldsymbol{\beta}) \\
+			&= ||ZZ^T\boldsymbol{\beta} - \mathbf{y}||^2 + \lambda\boldsymbol{\beta}^T Z Z^T \boldsymbol{\beta} \\
+			&= ||K\boldsymbol{\beta} - \mathbf{y}||^2 + \lambda\boldsymbol{\beta}^T K \boldsymbol{\beta} \\
+			&= E(\boldsymbol{\beta})
+		\end{align*}
+		Since $\tilde{\mathbf{w}}^* = Z^T\boldsymbol{\beta}^*$ minimizes $E_{\text{aug}}(\tilde{\mathbf{w}})$, $\boldsymbol{\beta}^*$ minimizes $E(\boldsymbol{\beta})$.
+
+		\item The elements of the Kernel-Gram matrix $K$ are $K_{ij} = K(\mathbf{x}_i, \mathbf{x}_j)$.
+		
+		By definition of the kernel, $K(\mathbf{x}_i, \mathbf{x}_j) = \Phi(\mathbf{x}_i)^T\Phi(\mathbf{x}_j)$.
+		Since the dot product is symmetric, $\Phi(\mathbf{x}_i)^T\Phi(\mathbf{x}_j) = \Phi(\mathbf{x}_j)^T\Phi(\mathbf{x}_i)$.
+
+		Therefore, $K_{ij} = \Phi(\mathbf{x}_j)^T\Phi(\mathbf{x}_i) = K(\mathbf{x}_j, \mathbf{x}_i) = K_{ji}$.
+		Thus, $K = K^T$, so $K$ is symmetric.
+
+		\item 
+		\begin{align*}
+			\nabla_{\boldsymbol{\beta}} E(\boldsymbol{\beta}) &= \nabla_{\boldsymbol{\beta}} ( (K\boldsymbol{\beta} - \mathbf{y})^T (K\boldsymbol{\beta} - \mathbf{y}) + \lambda\boldsymbol{\beta}^T K \boldsymbol{\beta} ) \\
+			&= \nabla_{\boldsymbol{\beta}} ( \boldsymbol{\beta}^T K^T K \boldsymbol{\beta} - 2\mathbf{y}^T K \boldsymbol{\beta} + \mathbf{y}^T\mathbf{y} + \lambda\boldsymbol{\beta}^T K \boldsymbol{\beta} ) \\
+			&= 2 K^T K \boldsymbol{\beta} - 2 K^T \mathbf{y} + 2 \lambda K \boldsymbol{\beta} \\
+			&= 2 K K \boldsymbol{\beta} - 2 K \mathbf{y} + 2 \lambda K \boldsymbol{\beta} \quad (\text{since } K=K^T) \\
+			&= 2 K (K \boldsymbol{\beta} - \mathbf{y} + \lambda \boldsymbol{\beta}) \\
+			&= 2 K ( (K + \lambda I) \boldsymbol{\beta} - \mathbf{y} )
+		\end{align*}
+		Setting the gradient to zero:
+		\begin{align*}
+			K ( (K + \lambda I) \boldsymbol{\beta}^* - \mathbf{y} ) &= \mathbf{0} \\
+			(K + \lambda I) \boldsymbol{\beta}^* &= \mathbf{y} \quad (\text{assuming } K+\lambda I \text{ is invertible}) \\
+			\boldsymbol{\beta}^* &= (K + \lambda I)^{-1} \mathbf{y}
+		\end{align*}
+		Yes, $\boldsymbol{\beta}^*$ can be computed without visiting the $\mathcal{Z}$-space. It only requires the computation of the $N \times N$ kernel matrix $K$ using the kernel function $K(\mathbf{x}_i, \mathbf{x}_j)$ on the input data points $\mathbf{x}_n$, the identity matrix $I$, the regularization parameter $\lambda$, and the target vector $\mathbf{y}$.
+
+		\item The final hypothesis is $g(\mathbf{x}) = \text{sign}(\tilde{\mathbf{w}}^{*T}\Phi(\mathbf{x}))$.
+		Substituting $\tilde{\mathbf{w}}^* = Z^T\boldsymbol{\beta}^*$:
+		\begin{align*}
+			\tilde{\mathbf{w}}^{*T}\Phi(\mathbf{x}) &= (Z^T\boldsymbol{\beta}^*)^T\Phi(\mathbf{x}) \\
+			&= \boldsymbol{\beta}^{*T} Z \Phi(\mathbf{x})
+		\end{align*}
+		The matrix $Z$ has rows $\mathbf{z}_n^T = \Phi(\mathbf{x}_n)^T$. So, $Z \Phi(\mathbf{x})$ is a vector whose $n$-th element is $\mathbf{z}_n^T \Phi(\mathbf{x}) = \Phi(\mathbf{x}_n)^T\Phi(\mathbf{x}) = K(\mathbf{x}_n, \mathbf{x})$.
+		Thus,
+		\begin{align*}
+			\boldsymbol{\beta}^{*T} Z \Phi(\mathbf{x}) &= \sum_{n=1}^N \beta_n^* (Z \Phi(\mathbf{x}))_n \\
+			&= \sum_{n=1}^N \beta_n^* K(\mathbf{x}_n, \mathbf{x})
+		\end{align*}
+		Therefore,
+		\[
+		g(\mathbf{x}) = \text{sign}\left(\sum_{n=1}^N \beta_n^* K(\mathbf{x}_n,\mathbf{x})\right).
+		\]
+	\end{enumerate}
+
+  	% ========== problem 4 ==========
+  	\newpage
+  	\section*{Problem 4}
+  	{\bf Learning From Data, Section 8-SVM, Page 50, Problem 8.13}
+
+	The data for Figure 8.6(b) are given below:
+	\[
+	\begin{array}{|c|c|}
+	\hline
+	y_n = +1 & y_n = -1 \\
+	\hline
+	(-0.494, 0.363) & (0.491, 0.920) \\
+	(-0.311, -0.101) & (-0.892, -0.946) \\
+	(-0.0064, 0.374) & (-0.721, -0.710) \\
+	(-0.0089, -0.173) & (0.519, -0.715) \\
+	(0.0014, 0.138) & (-0.775, 0.551) \\
+	(-0.189, 0.718) & (-0.646, 0.773) \\
+	(0.085, 0.32208) & (-0.803, 0.878) \\
+	(0.171, -0.302) & (0.944, 0.801) \\
+	(0.142, 0.568) & (0.724, -0.795) \\
+	& (-0.748, -0.853) \\
+	& (-0.635, -0.905) \\
+	\hline
+	\end{array}
+	\]
+
+	Use the data on the left with the 2nd and 3rd order polynomial transforms $\Phi_2, \Phi_3$ and the pseudo-inverse algorithm for linear regression from Chapter 3 to get weights $\tilde{\mathbf{w}}$ for your final hypothesis in $\mathcal{Z}$-space. The final hypothesis in $\mathcal{X}$-space is:
+
+	\[
+	g(\mathbf{x}) = \text{sign}(\tilde{\mathbf{w}}^\top \Phi(\mathbf{x}) + \tilde{b}).
+	\]
+
+	\begin{enumerate}[label=(\alph*)]
+		\item Plot the classification regions for your final hypothesis in $\mathcal{X}$-space. Your results should look something like this:
+		
+		\begin{center}
+			\includegraphics[width=0.6\textwidth]{prob4/prob4.png}
+		\end{center}
+
+		\item Which of the fits in part (a) appears to have overfitted?
+
+		\item Use the pseudo-inverse algorithm with regularization parameter $\lambda = 1$ to address the overfitting you identified in part (b). Give a plot of the resulting classifier.
+	\end{enumerate}
+
+	\textbf{Solution:}
+
+	This problem is solved in `prob4.ipynb`.
+	I insert the pdf file of the solution in the next page.
+	\includepdf[pages=-]{prob4/prob4.pdf}
+
+  	% ========== problem 5 ==========
+  	\newpage
+  	\section*{Problem 5}
+  	\begin{itemize}
+  		\item[(a)] {\bf Use SVM to solve Learning From Data, Page 109, Problem 3.1. Plot the data and the final hypothesis.}
+				
+		Consider the double semi-circle ``toy'' learning task below.
+
+		\begin{center}
+			\includegraphics[width=0.4\textwidth]{prob5/prob5_a.png}
+		\end{center}
+
+		There are two semi-circles of width \textit{thk} with inner radius \textit{rad}, separated by \textit{sep} as shown (red is $-1$ and blue is $+1$). The center of the top semi-circle is aligned with the middle of the edge of the bottom semi-circle. This task is linearly separable when $\textit{sep} \geq 0$, and not so for $\textit{sep} < 0$.
+
+		Set:
+		\[
+		\textit{rad} = 10,\quad \textit{thk} = 5,\quad \textit{sep} = 5
+		\]
+
+		Then generate 2,000 examples uniformly, which means you will have approximately 1,000 examples for each class.
+
+  		\item[(b)] {\bf Use SVR to solve Problem 3 of HW2. Plot the True vs Predicted Grades figure about the training data, calculate error metrics, show the coeffcients of different variables and predicted scores on the testing data.} 
+  	\end{itemize}
+
+	\vspace{1em}
+	\textbf{Solution:}
+
+	(a) is solved in in the following pdf file.
+	\includepdf[pages=-]{prob5/prob5_a.pdf}
+	
+	(b) is solved in the following pdf file.
+	\includepdf[pages=-]{prob5/prob5_b.pdf}
+	
+\end{document}
