@@ -1,0 +1,34 @@
+# Ignore Windows Zone.Identifier files
+*.Identifier
+*:Zone.Identifier
+*Zone.Identifier
+
+# LaTeX auxiliary files
+*.log
+*.aux
+*.synctex.gz
+*synctex.gz
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.dvi
+
+# PDF files (if you don't want to track them)
+# *.pdf
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Build and temp directories
+__pycache__/
+*.py[cod]
+*$py.class
+node_modules/
+.ipynb_checkpoints/ 
