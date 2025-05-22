@@ -1,0 +1,159 @@
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{amsmath}
+\usepackage{amssymb, stmaryrd}
+% \usepackage[tikz]{bclogo}
+\usepackage{ulem}
+\usepackage{pdfpages}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\newcommand{\E}{\mathbb{E}} % Define expectation operator
+% \newcommand{\searrow}{\searrow} % Define down-right arrow
+% \newcommand{\nearrow}{\nearrow} % Define up-right arrow
+
+\newcommand{\universityName}{ShanghaiTech University}
+\newcommand{\courseCode}{CS282 Machine Learning}
+\newcommand{\semesterInfo}{Spring 2025}
+\newcommand{\assignmentName}{Homework 4}
+\newcommand{\dueDate}{Due: 23:59, May 10, 2025}
+
+
+\begin{document}
+	
+	% ==================== first page ====================
+	\begin{titlepage}
+		\centering
+		\vspace*{1.5cm}
+		{\small \textbf{\universityName}} \\
+		\vspace*{2cm}
+		{\Huge \textbf{\courseCode}} \\
+		\vspace*{0.8cm}
+		{\large \textbf{\semesterInfo}} \\
+		\vspace*{0.8cm}
+		{\Large \textbf{\assignmentName}} \\
+		\vspace*{1cm}
+		{\small \textbf{\dueDate}}
+		
+		\vspace{1.5cm}
+		
+		% requirement
+		\begin{itemize}
+			\item Submit your solutions to \textbf{Blackboard}.
+			\item If you want to submit a handwritten version, scan it clearly.
+			\item Late homeworks submitted within 24 hours of the due date will be marked down 25\%. Homeworks submitted more than 24 hours after the due date will not be accepted unless there is a valid reason, such as a medical or family emergency.
+			\item You are required to follow ShanghaiTech's academic honesty policies. You are allowed to discuss problems with other students, but you must write up your solutions by yourselves. You are not allowed to copy materials from other students or from online or published resources. Violating academic honesty can result in serious penalties.
+		\end{itemize}
+		
+	\end{titlepage}
+	
+	% ==================== problem set ====================
+	
+	% ========== problem 1 ==========
+	\clearpage
+	\section*{Problem 1 \small(Stochastic Gradient Descent)}
+
+	For Problem 3 from Assignment 2, solve the linear regression model using stochastic gradient descent (SGD) and complete the following tasks:
+	
+	\begin{itemize}
+		\item Present your implementation code.
+		\item Set an appropriate termination criterion.
+		\item Investigate the impact of different (mini-)batch sizes. Discuss how the batch size affects the performance and how to choose it appropriately.
+		\item Investigate the effect of different learning rates on the solution accuracy. Discuss how to select a suitable learning rate.
+		Specifically, your program should produce a plot similar to the one shown on page 34 of the Lecture 13-SGD slides.
+	\end{itemize}
+	
+	\textcolor{blue}{\textbf{Solution:}}
+	
+	We implement the SGD for linear regression in \texttt{prob1.ipynb} and the code is shown in the next page.
+	\includepdf[pages=-]{prob1/prob1.pdf}
+	\clearpage
+	
+	\section*{Problem 2 \small(Validation)}
+	
+	Refer to the following two figures and answer the questions below.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.7\linewidth]{f1.png}
+	\end{figure}
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.7\linewidth]{f2.png}
+	\end{figure}
+	
+	\begin{itemize}
+		\item In Figure 4.10, why do both curves increase with \(K\)? Why do they converge to each other as \(K\) increases?
+		\item In Figure 4.12, \(\mathbb{E} [E_{out}(g^{-}_{m^*})]\) initially decreases. How is this possible, given that for each \(m\), \(\mathbb{E} [E_{out}(g^{-}_{m^*})]\) increases with \(K\)?
+		\item In Figure 4.12, \(\mathbb{E} [E_{out}(g_{m^*})]\) decreases at first but then starts to increase. What could explain this behavior?
+		\item In Figure 4.12, when \(K = 1\), it is observed that \(\mathbb{E} [E_{out}(g^{-}_{m^*})] < \mathbb{E} [E_{out}(g_{m^*})]\). How can this happen, considering that the learning curves for both models are decreasing?
+	\end{itemize}
+	
+	\textcolor{blue}{\textbf{Solution:}}
+	\begin{enumerate}
+    \item
+        Let $N$ be the total sample size and $K$ the size of the validation set.  
+        \[
+            N_{\text{train}} \;=\; N-K, 
+            \qquad 
+            N_{\text{val}} \;=\; K .
+        \]
+        \begin{align*}
+            \mathbb{E}[E_{\text{out}}(g_{m^{*}})]
+            &\propto \frac{1}{\sqrt{N_{\text{train}}}}\\
+            \mathbb{E}[E_{\text{val}}(g_{m^{*}})]
+            &= \mathbb{E}[E_{\text{out}}(g_{m^{*}})]-\text{(optimistic bias)} .
+        \end{align*}
+        As $K$ grows, $N_{\text{train}}$ shrinks, so both expectations rise.  
+        The selection bias
+        $\text{bias}(K)\sim\mathcal{O}\!\bigl(\sqrt{\tfrac{\log M}{K}}\bigr)$
+        vanishes with larger $K$, hence the two curves approach each other.
+
+    \item
+        \[
+            \mathbb{E}[E_{\text{out}}(g^{-}_{m^{*}})]
+            =\sum_{m=1}^{M}\Pr\!\bigl(m^{*}=m\bigr)\;
+              \mathbb{E}[E_{\text{out}}(g^{-}_{m})].
+        \]
+        For each fixed $m$, the term $\mathbb{E}[E_{\text{out}}(g^{-}_{m})]$
+        is increasing in $K$, yet the mixing weights
+        $\Pr(m^{*}=m)$ depend on $K$.
+        A larger validation set reduces the noise of model selection and shifts
+        probability mass toward models with intrinsically lower
+        $E_{\text{out}}$, so the weighted sum can {\it decrease} before the
+        training-set reduction becomes dominant.
+
+    \item
+        The predictor $g_{m^{*}}$ is retrained on all $N$ examples after
+        the index $m^{*}$ has been chosen on the $(N-K)$-sample.
+        Two competing effects arise:
+        \begin{itemize}
+            \item[(i)] {\bf Better selection} (variance $\downarrow$) when $K$
+            grows drives $E_{\text{out}}$ downward.
+            \item[(ii)] {\bf Mis-specification}: a small
+            $(N-K)$ encourages choosing an overly simple model;
+            when retrained on all $N$ points, this underfitting pushes
+            $E_{\text{out}}$ upward.
+        \end{itemize}
+        The initial decrease is governed by (i); eventually (ii) dominates,
+        yielding the up-turn.
+
+    \item
+        With $K=1$ the single validation point determines $m^{*}$.
+        After retraining, $g_{m^{*}}$ includes that point and tends to
+        overfit it, adding variance that hurts generalisation.
+        The predictor $g^{-}_{m^{*}}$ never sees the validation example, hence
+        escapes this extra variance, giving
+        \(
+            \mathbb{E}[E_{\text{out}}(g^{-}_{m^{*}})]
+            <
+            \mathbb{E}[E_{\text{out}}(g_{m^{*}})].
+        \)
+\end{enumerate}
+
+
+	
+\end{document}
