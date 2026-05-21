@@ -1,0 +1,329 @@
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{amsmath}
+\usepackage{amssymb, stmaryrd}
+% \usepackage[tikz]{bclogo}  % Commented out - package not found and not used
+\usepackage{ulem}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{xcolor}  % Required for \textcolor command
+\usepackage{booktabs}  % Required for \toprule, \midrule, \bottomrule
+\usepackage{forest}    % Required for tree diagrams
+\usepackage{pdfpages}  % Required for \includepdf command
+\newcommand{\universityName}{ShanghaiTech University}
+\newcommand{\courseCode}{CS282 Machine Learning}
+\newcommand{\semesterInfo}{Spring 2025}
+\newcommand{\assignmentName}{Homework 5}
+\newcommand{\dueDate}{Due: 23:59, May 24, 2025}
+
+
+\begin{document}
+	
+	% ==================== first page ====================
+	\begin{titlepage}
+		\centering
+		\vspace*{1.5cm}
+		{\small \textbf{\universityName}} \\
+		\vspace*{2cm}
+		{\Huge \textbf{\courseCode}} \\
+		\vspace*{0.8cm}
+		{\large \textbf{\semesterInfo}} \\
+		\vspace*{0.8cm}
+		{\Large \textbf{\assignmentName}} \\
+		\vspace*{1cm}
+		{\small \textbf{\dueDate}}
+		
+		\vspace{1.5cm}
+		
+		% requirement
+		\begin{itemize}
+			\item Submit your solutions to \textbf{Blackboard}.
+			\item If you want to submit a handwritten version, scan it clearly.
+			\item Late homeworks submitted within 24 hours of the due date will be marked down 25\%. Homeworks submitted more than 24 hours after the due date will not be accepted unless there is a valid reason, such as a medical or family emergency.
+			\item You are required to follow ShanghaiTech's academic honesty policies. You are allowed to discuss problems with other students, but you must write up your solutions by yourselves. You are not allowed to copy materials from other students or from online or published resources. Violating academic honesty can result in serious penalties.
+		\end{itemize}
+		
+	\end{titlepage}
+	
+	% ==================== problem set ====================
+	
+	% ========== problem 1 ==========
+	\clearpage
+	\section*{Problem 1 \small(PCA) }
+ There are 4 samples, each containing 3 features:
+		$$
+		\bm{X}_{1} = \begin{bmatrix}1\\2\\1\end{bmatrix}
+	,\quad 
+		\bm{X}_{2} = 
+	\begin{bmatrix}4\\2\\13\end{bmatrix}
+	,\quad 
+		\bm{X}_{3} = 
+	\begin{bmatrix}7\\8\\1\end{bmatrix}
+	,\quad and \quad
+		\bm{X}_{4} = 
+	\begin{bmatrix}8\\4\\5\end{bmatrix}.
+		$$
+ Normalize the samples and compute the \textbf{covariance matrix} $\bm{Cov}$, along with its \textbf{eigenvalues} and \textbf{eigenvectors}.
+ 
+	
+	\textcolor{blue}{\textbf{Solution:}}
+			  \[
+				\bm X=\begin{bmatrix}
+				  1 & 4 & 7 & 8\\[2pt]
+				  2 & 2 & 8 & 4\\[2pt]
+				  1 & 13& 1 & 5
+				\end{bmatrix}.
+			  \]
+	
+			  First compute the feature–wise mean
+			  \[
+				\boldsymbol\mu
+				 =\frac1{4}\sum_{k=1}^{4}\bm X_k
+				 =\begin{bmatrix}5\\4\\5\end{bmatrix}.
+			  \]
+			  \[
+				\tilde{\bm X}
+				 =\bm X-\boldsymbol\mu\mathbf 1^{\!\top}
+				 =\begin{bmatrix}
+					-4 & -1 &  2 &  3\\
+					-2 & -2 &  4 &  0\\
+					-4 &  8 & -4 &  0
+				  \end{bmatrix}.
+			  \]
+	
+		 \textbf{Compute the covariance matrix.}  
+			  \[
+				\bm{Cov}
+				  =\frac{1}{n-1}\,\tilde{\bm X}\,\tilde{\bm X}^{\!\top}
+				  =\frac13\begin{bmatrix}
+						   30 & 18 &  0\\
+						   18 & 24 &-24\\
+							0 &-24 & 96
+						 \end{bmatrix}
+				  =\begin{bmatrix}
+					 10 &  6 &  0\\
+					  6 &  8 & -8\\
+					  0 & -8 & 32
+				   \end{bmatrix}.
+			  \]
+	
+		 \textbf{Eigen-decomposition of \(\bm{Cov}\).}  
+			  Solve \(\bm{Cov}\,\bm v=\lambda\bm v\).  
+			  The eigenvalues in descending order (to four decimals) are
+			  \[
+				\lambda_1\approx 34.5513,\qquad
+				\lambda_2\approx 13.8430,\qquad
+				\lambda_3\approx  1.6057,
+			  \]
+			  with the corresponding eigenvectors
+			  \[
+				\bm v_1=\begin{bmatrix}-0.0740\\-0.3030\\\;\;0.9501\end{bmatrix},
+				\qquad
+				\bm v_2=\begin{bmatrix}-0.8193\\-0.5247\\-0.2312\end{bmatrix},
+				\qquad
+				\bm v_3=\begin{bmatrix}-0.5686\\\;\;0.7955\\\;\;0.2094\end{bmatrix}.
+			  \]
+	
+	\clearpage
+	
+	\section*{Problem 2 \small(tree)}
+	
+	Complete the decision trees on the following example by using \textbf{Gini index} as the criterion.
+	
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|l|l|l|l|l|}
+		\hline
+		\bf outlook    &\bf temperature &\bf humidity &\bf windy &\bf play \\ \hline
+		sunny      & hot         & high     & FALSE & no   \\ \hline
+		sunny      & hot         & high     & TRUE  & no   \\ \hline
+		overcast   & hot         & high     & FALSE & yes  \\ \hline
+		rainy      & mild        & high     & FALSE & yes  \\ \hline
+		rainy      & cool        & normal   & FALSE & yes  \\ \hline
+		rainy      & cool        & normal   & TRUE  & no   \\ \hline
+		overcast   & cool        & normal   & TRUE  & yes  \\ \hline
+		sunny      & mild        & high     & FALSE & no   \\ \hline
+		sunny      & cool        & normal   & FALSE & yes  \\ \hline
+		rainy      & mild        & normal   & FALSE & yes  \\ \hline
+		sunny      & mild        & normal   & TRUE  & yes  \\ \hline
+		overcast   & mild        & high     & TRUE  & yes  \\ \hline
+		overcast   & hot         & normal   & FALSE & yes  \\ \hline
+		rainy      & mild        & high     & TRUE  & no   \\ \hline
+		\end{tabular}
+		\caption{}
+	\end{table}
+
+
+	\textcolor{blue}{\textbf{Solution:}}
+	
+	Root node contains $N=14$ samples: 9 yes, 5 no.
+	\[
+	G_{\text{root}} = 1 - \left[\left(\frac{9}{14}\right)^2 + \left(\frac{5}{14}\right)^2\right] = 0.4592
+	\]
+	
+	Calculate the weighted Gini impurity for each attribute:
+	
+	\begin{center}
+	\begin{tabular}{lcc}
+	\toprule
+	Attribute & Weighted Gini $G(S,A)$ & Information Gain $\Delta G$\\
+	\midrule
+	outlook       & 0.3429 & \textbf{0.1163}\\
+	humidity      & 0.3673 & 0.0918\\
+	windy         & 0.4286 & 0.0306\\
+	temperature   & 0.4405 & 0.0187\\
+	\bottomrule
+	\end{tabular}
+	\end{center}
+	
+	The attribute \textbf{outlook} provides the highest information gain, so it becomes the root test.
+
+	
+	\textbf{Outlook = overcast:} 4 samples (all yes) $\Rightarrow$ $G = 0$ $\Rightarrow$ \textbf{leaf = yes}
+	
+	\textbf{Outlook = rainy:} 5 samples (3 yes, 2 no) $\Rightarrow$ $G = 0.48 \neq 0$ $\Rightarrow$ split further
+	
+	Best attribute for rainy branch: \textbf{windy} with $\Delta G = 0.48$
+	\begin{itemize}
+		\item windy = FALSE: 3 yes, 0 no $\Rightarrow$ \textbf{leaf = yes}
+		\item windy = TRUE: 0 yes, 2 no $\Rightarrow$ \textbf{leaf = no}
+	\end{itemize}
+	
+	\textbf{Outlook = sunny:} 5 samples (2 yes, 3 no) $\Rightarrow$ $G = 0.48 \neq 0$ $\Rightarrow$ split further
+	
+	Best attribute for sunny branch: \textbf{humidity} with $\Delta G = 0.48$
+	\begin{itemize}
+		\item humidity = high: 3 no $\Rightarrow$ \textbf{leaf = no}
+		\item humidity = normal: 2 yes $\Rightarrow$ \textbf{leaf = yes}
+	\end{itemize}
+
+	\textbf{Final Decision Tree}
+	
+	\[
+	\begin{forest}
+	for tree={
+		draw,
+		rectangle,
+		minimum width=1.5cm,
+		minimum height=0.6cm,
+		align=center,
+		inner sep=2pt,
+		l sep=25pt,
+		s sep=12pt,
+		edge={thick},
+		font=\small
+	}
+	[{Outlook}
+		[{Yes}, fill=green!20, edge label={node[midway,above,font=\footnotesize]{Overcast}}]
+		[{Humidity}, fill=white, edge label={node[midway,above,font=\footnotesize]{Sunny}}
+			[{No}, fill=red!20, edge label={node[midway,above left,font=\footnotesize]{High}}]
+			[{Yes}, fill=green!20, edge label={node[midway,above right,font=\footnotesize]{Normal}}]
+		]
+		[{Windy}, fill=white, edge label={node[midway,above,font=\footnotesize]{Rainy}}
+			[{Yes}, fill=green!20, edge label={node[midway,above left,font=\footnotesize]{FALSE}}]
+			[{No}, fill=red!20, edge label={node[midway,above right,font=\footnotesize]{TRUE}}]
+		]
+	]
+	\end{forest}
+	\]
+	
+	All terminal nodes are pure ($G = 0$), so the tree construction is complete. The resulting decision tree perfectly classifies all 14 training samples.
+	
+
+	\clearpage
+	\section*{Problem 3 \small(Ensemble)} 
+	
+	\begin{itemize}
+		\item[(a)] Under the Mean Squared Error (MSE) loss function:
+		$$L(\bm y, \bm F(\bm x)) = \frac{1}{2m}\|\bm y - \bm F(\bm x)\|^{2},$$
+		where $\bm x \in \mathbb R^n, \bm x \in \mathbb R^m$, state why the gradient descent method is mathematically equivalent to iteratively fitting the residual $\bm y-\bm F(\bm x)$.
+		\item[(b)] For Gradient Boosting method, assume that the model updating rule is $\bm F_t(\bm x)=\bm F_{t-1}(\bm x)+ \gamma \bm h_t(\bm x)$, where $\bm h_t(\bm x)$ is the weak learner at iteration $t$, and $\gamma$ is a learning rate. Compute the optimal learning rate $\gamma_t$ to minimize the MSE loss.
+	\end{itemize}
+
+	
+
+	\textcolor{blue}{\textbf{Solution:}}
+	\begin{itemize}
+		\item[(a)]
+			\[
+				\nabla_{\bm F}L
+				=\frac{\partial}{\partial\bm F}\Bigl[\tfrac{1}{2m}\lVert\bm y-\bm F(\bm x)\rVert^{2}\Bigr]
+				=-\frac{1}{m}\bigl(\bm y-\bm F(\bm x)\bigr).
+			\]
+			The negative gradient at step \(t-1\) is therefore
+			\(-\nabla_{\bm F}L=\tfrac{1}{m}\bigl(\bm y-\bm F_{t-1}(\bm x)\bigr)\), i.e.\ the (scaled) residual.
+			
+			A gradient descent step
+			\(\bm F_{t}=\bm F_{t-1}-\eta\nabla_{\bm F}L\)
+			thus updates \(\bm F\) by \(\eta\) times the residual, which is equivalent to successively fitting that residual.
+	
+		\item[(b)]
+			With \(\bm F_t(\bm x)=\bm F_{t-1}(\bm x)+\gamma\,\bm h_t(\bm x)\) and
+			\(r_{t-1}=\bm y-\bm F_{t-1}(\bm x)\),
+			\[
+				L(\gamma)=\frac{1}{2m}\lVert r_{t-1}-\gamma\bm h_t(\bm x)\rVert^{2}.
+			\]
+			\[
+				\frac{dL}{d\gamma}
+				=-\frac{1}{m}\,\bm h_t(\bm x)^{\!\top}\!\bigl(r_{t-1}-\gamma\bm h_t(\bm x)\bigr)=0
+				\;\;\Longrightarrow\;\;
+				\boxed{\;
+				\gamma_t
+				=\frac{\bm h_t^{\!\top}r_{t-1}}{\bm h_t^{\!\top}\bm h_t}\;}.
+			\]
+	\end{itemize}
+	
+	\clearpage
+	\section*{Problem 4 \small(Hierarchical agglomerative clustering)}
+	
+	What is the optimal running time complexity of hierarchical agglomerative clustering? Please describe your reasoning in detail. 
+
+	\textcolor{blue}{\textbf{Solution:}}
+	\[
+	\textbf{Optimal time complexity: }\;\Theta\!\bigl(n^{2}\bigr)
+	\]
+
+	 \textbf{Lower bound.}
+			Any agglomerative method starts from \(n\) singletons and,
+			at each of the \(n-1\) merging steps, decides which two clusters to join.
+			This decision requires access to (at least) the
+			pairwise inter-cluster distances, of which there are
+			\(\binom{n}{2}=\Theta(n^{2})\).
+			Reading that many numbers is an information–theoretic cost,
+			hence \(\Omega(n^{2})\) is unavoidable.
+
+		\textbf{Upper bound.}
+			For the common Lance–Williams linkages the matrix of
+			inter-cluster distances can be maintained in
+			a dense \(n\times n\) array and updated in \(O(1)\) time after
+			each merge.  
+			\[
+				\text{cost}= \underbrace{\Theta(n^{2})}_{\text{initial distances}}
+				\;+\;\underbrace{(n-1)\cdot O(1)}_{\text{updates}}
+				=\Theta(n^{2}).
+			\]
+			Concretely, algorithms such as single linkage and complete linkage achieve this bound.
+
+
+	\clearpage
+
+
+	\section*{Problem 5 \small(EM)}
+The data in ``data\_unlabeled.csv'' contains 200 samples, each with 2 features. Assume that the data is generated from a mixture of 2 Gaussian distributions. Implement the Expectation-Maximization (EM) algorithm to estimate the parameters of the Gaussian distributions and complete the following tasks:
+\begin{itemize}
+	\item Plot the data points with the predicted labels.
+	\item Display the estimated parameters of the Gaussian mixture model.
+	\item Present the implementation code.
+\end{itemize}
+
+
+	\textcolor{blue}{\textbf{Solution:}}
+	The code and the results are shown in the following pdf file.
+
+	\includepdf[pages=-]{prob5.pdf}
+	\end{document}
