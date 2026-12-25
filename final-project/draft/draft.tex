@@ -1,0 +1,242 @@
+\documentclass[12pt]{article}
+\usepackage{ctex} % 中文支持
+\usepackage{geometry}
+\geometry{a4paper, top=1in, bottom=0.8in, left=1cm, right=1cm}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{amsmath}
+\usepackage{amssymb, stmaryrd}
+\usepackage[tikz]{bclogo}
+\usepackage{ulem}
+\usepackage{amsfonts}
+\usepackage{bm}
+
+\usepackage{subfigure}
+\usepackage{listings} % 插入代码
+\usepackage{graphicx} % 插入图片
+\usepackage{xcolor} % 颜色
+\usepackage{tabularx}
+\usepackage{siunitx}  % 用于数字对齐
+\usepackage{booktabs} % 美化表格线
+\usepackage{multirow}
+\usepackage{multicol} % 多列
+
+
+\newcommand{\universityName}{ShanghaiTech University}
+\newcommand{\courseCode}{CS282 Machine Learning}
+\newcommand{\semesterInfo}{Spring 2025}
+\newcommand{\assignmentName}{Proj}
+
+% 定义一个雾霾蓝
+\definecolor{hazeBlue}{RGB}{146, 182, 213}
+
+% 设置页眉和页脚
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Machine Learning} % 左侧页眉
+\fancyhead[R]{2025 Spring} % 右侧页眉
+\fancyfoot[C]{\thepage} % 中间页脚
+
+% 设置代码
+\lstset{
+    basicstyle=\ttfamily\small,
+    commentstyle=\color{gray},
+    keywordstyle=\color{blue},
+    stringstyle=\color{red},
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    rulesepcolor=\color{gray},
+    captionpos=b,
+    tabsize=4
+}
+
+
+\begin{document}
+	
+	% ==================== first page ====================
+	\begin{titlepage}
+		\centering
+		\vspace*{1.5cm}
+		{\small \textbf{\universityName}} \\
+		\vspace*{2cm}
+		{\Huge \textbf{\courseCode}} \\
+		\vspace*{0.8cm}
+		{\large \textbf{\semesterInfo}} \\
+		\vspace*{0.8cm}
+		{\Large \textbf{\assignmentName}}  
+
+		\vspace{1.5cm}
+		
+	\end{titlepage}
+	
+	% ==================== problem set ====================
+	
+	% ========== problem 1 ==========
+	\clearpage
+	\section*{Requirements}
+	背景知识（深度学习相关知识、与lora的关系等）、数学推导思路、算法流程（明确输入输出、参数训练逻辑）
+	
+	% ========== problem 2 ==========
+	\section{Background}
+	\subsection{Fine tunning}
+	Senerio: Pretrained Language Models (PLMs) have achieved remarkable success in various natural language processing tasks. However, fine-tuning these models for specific tasks can be computationally expensive and time-consuming.
+	
+	(https://finisky.github.io/lora/) An important paradigm of natural language processing consists of large-scale pretraining on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example - deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. 
+
+	To address this issue, parameter-efficient fine-tuning (PEFT) methods have been proposed. These methods aim to reduce the number of trainable parameters while maintaining the performance of the model. 
+
+	一些常用的PEFT方法包括adpters prefix-tuning和LoRA等。(下图是在transformer中的原理示意图)
+
+	\begin{figure*}[ht]
+		\centering
+		\subfigure[Sequential Adapter]{
+		\includegraphics[width=2.1in]{imgs/Adapter.drawio.pdf}
+		}
+		\quad
+		\subfigure[Prefix-tuning]{
+		\includegraphics[width=2.1in]{imgs/Prompt.drawio.pdf}
+		}
+		\quad
+		\centering
+		\subfigure[LoRA]{
+		\includegraphics[width=2.1in]{imgs/LoRA.drawio.pdf}
+		}
+		\quad
+		\caption{The detailed architecture of (a) \textbf{Sequential Adapter}, (b) \textbf{Prefix-tuning}, and (c) \textbf{LoRA}.}
+		\label{structure}
+	\end{figure*}
+
+	LoRA (Low-Rank Adaptation) is raised to address the latency issue of adaptors and the non-monotonical change of trainable parameters shown in prefix-tuning. LoRA achieves this by introducing low-rank matrices into the weight updates of the model, allowing for efficient adaptation while keeping the number of trainable parameters low.
+
+	The core idea of LoRA is :
+	
+	"We take inspiration from Li et al. (2018a); Aghajanyan et al. (2020) which show that the learned over-parametrized models in fact reside on a low intrinsic dimension.
+	We hypothesize that the change in weights during model adaptation also has a low “intrinsic rank”, leading to our proposed Low-Rank Adaptation (LoRA) approach."(LoRA原文)
+
+	In regular training and finetuning, the weight update is defined as follows: $$ W' = W + \Delta W,$$ where $W \in \mathbb{R}^{d_1 \times d_2}$ is the weight matrix, $\Delta W \in \mathbb{R}^{d_1 \times d_2}$ is the weight update matrix.
+
+	In LoRA, the weight update is decomposed into two low-rank matrices $A \in \mathbb{R}^{d_1 \times r}$ and $B \in \mathbb{R}^{r \times d_2}$, where $r$ is the rank of the decomposition and is much smaller than $d_1$ and $d_2$, reducing the number parameters from $d_1 \cdot d_2$ to $r\cdot (d_1 + d_2)$. The weight update is then defined as follows: $$ W' = W + \Delta W = W + A B.$$ 
+
+	\begin{figure*}[htbp]
+		\centering
+		\includegraphics[width=0.7\textwidth]{imgs/lora.jpg}
+		\caption{The LoRA architecture. The weight update is decomposed into two low-rank matrices $A$ and $B$.}
+		\label{lora}
+	\end{figure*}
+
+
+	更多的微调方法
+	\begin{figure*}[htbp]
+		\centering
+		\includegraphics[height=0.5\textheight, width=0.7\textwidth]{imgs/PEFT_evolution.drawio.pdf}
+		\caption{The evolutionary development of PEFT methods in recent years. Models on the same branch have some common features.}
+		\label{evolution}
+	\end{figure*}
+
+	\clearpage
+	\subsection{limitation of LoRA}
+	However, there is still a capacity gap between LoRA and FT, which is often attributed to the limited number of trainable parameters without further exploration of other underlying causes.
+
+	\section{DoRA: improvement of LoRA}
+	\subsection{assumpstion}
+	The article doubt the simple assumpstion that the capacity gap is solely due to the limited number of trainable parameters. Inspired by the work of Weight Normalization, this article suggests that the capacity gap may also be related to the way of decomposing weight updates. Thus, this article proposes a new method called DoRA (Weight-Decomposed Low-Rank Adaptation), which decomposes the weight updates into two parts: magnitude and direction for fine-tuning.
+
+	\begin{figure*}[ht]
+		\centering
+		\subfigure[LoRA]{
+		\includegraphics[width=2.1in]{imgs/figure1.pdf}
+		}
+		\quad
+		\subfigure[DoRA]{
+		\includegraphics[width=3.5in]{imgs/dora.png}
+		}
+		\quad
+		\caption{The detailed architecture of (a) \textbf{LoRA} and (b) \textbf{DoRA}.}
+	\end{figure*}
+
+	\subsection{Verification}
+	对比了FT LoRA DoRA在训练过程中的幅度和角度变化
+
+	角度和幅度的delta定义:
+	\begin{align}
+		\label{eq:weight_decomposition_difference}
+		\Delta M_{\text{FT}}^{t} = \frac{\sum_{n = 1}^{k} |m_{\text{FT}}^{n,t} - m_0^{n}|}{k}\\
+		\label{eq:weight_decomposition_difference2}
+		\Delta D_{\text{FT}}^{t} = \frac{\sum_{n = 1}^{k} (1- \mathbf{cos}(V_{\text{FT}}^{n,t}, W_{0}^{n}))}{k}
+	\end{align}
+
+	证明了DoRA和FT都是幅度和角度呈负相关，而LoRA的幅度和角度呈正相关。证明了是LoRA内在的更新方式倾向导致了他的模型表达受限（也就是说不只是因为参数量少才导致了他和FT之间的gap）。
+
+	\begin{figure*}[htbp]
+		\centering
+		\includegraphics[width=\textwidth]{imgs/ft_vs_lora_vs_MADoRA_pattern.pdf}
+		\caption{The training patterns of FT, LoRA, and DoRA. The left figure shows the training patterns of FT and LoRA, while the right figure shows the training patterns of DoRA.}
+	\end{figure*}
+
+	\section{Mathematical Derivation}
+	\subsection{Weight Decomposition}
+	Decompose the weight matrix $W \in \mathbb{R}^{d_1 \times d_2}$ into two parts: magnitude \( m \) and direction \( V \):
+
+	$$W = m \frac{V}{\|V\|_{c}} = \|W\|_{c} \frac{W}{\|W\|_{c}}$$
+	$$W'= \underline{m}\frac{V+\Delta V}{||V+\Delta V||_{c}} = \underline{m}\frac{W_0+\underline{BA}}{||W_0+\underline{BA}||_{c}}$$
+	
+	下划线的部分是可训练的
+
+	\subsection{DoRA Update: gradient analysis}
+
+	gradient for \( m \) and $ V' = V + \Delta V$ with respect to loss:  $\mathcal{L}$  
+
+	$$\nabla_{V'} \mathcal{L} = \frac{m}{\|V'\|_{c}} \left( I - \frac{V' V'^{\top}}{\|V'\|_{c}^{2}} \right) \nabla_{W'} \mathcal{L}$$
+
+	$$\nabla_{m} \mathcal{L} = \frac{\nabla_{W'} \mathcal{L} \cdot V'}{\|V'\|_{c}}$$
+
+	weight gradient $\nabla_{W'} \mathcal{L}$ is scaled by $m/||V'||_{c}$ and is projected away from the current weight matrix. These two effects contribute to aligning the gradient's covariance matrix more closely with the identity matrix, which is advantageous for optimization. 
+
+	投影到了正交补空间
+
+	given that $V' = V + \Delta V$ and that V is frozen and can be viewed as a constant, thus, the gradient $\nabla_{V'} L$ is equivalent to $\nabla_{\Delta V} L$. 
+
+	\subsection{Application}
+
+	Input：
+
+	预训练权重矩阵 $W_0 \in \mathbb{R}^{d \times k}$
+
+ 	下游任务数据集
+
+	低秩$r$(parameter), $r \ll \min(d, k)$
+
+	Output：
+
+	Fine tuned weight matrix $W' \in \mathbb{R}^{d \times k}$
+
+	\section{Discussion}
+	% 创新性：LoRA性能局限性的new insight，并用合理方法证明
+
+	The paper assumes equal parameter update steps ($||\Delta w_{S1}|| = ||\Delta w_{S2}||$) when deriving the negative slope pattern (in 4.2) using the gradients $$\nabla_{V'} \mathcal{L} = \frac{m}{||V'||_{c}}\left( I - \frac{V'V'^{\mathbf{T}}}{||V'||_{c}^2}  \right) \nabla_{W'} \mathcal{L} \text{  and  } \nabla_m \mathcal{L} =\frac{\nabla_{W'} \mathcal{L} \cdot V'}{||V'||_{c}}.$$ This assumption serves mathematical convenience but we think may influence the final results. Without considering the specific senerio here, we use a more general case to illustrate how making $\Delta w$ a constant can help lead to the negative slope pattern. 
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.3\textwidth]{imgs/simple_ex.png}
+	\end{figure}
+	Using Cosine Theorem, we have 
+	\begin{align*}
+	||\Delta w||^2 &= ||w'||^2 + ||w''||^2 - 2||w'|| \cdot ||w''|| \cdot \cos(\Delta D)\\
+	&= (||w''|| - ||w'|| \cdot \cos(\Delta D))^2 + ||w'||^2\cdot (1-\cos ^2 \Delta D)\\
+	\text{From the }&\text{geometic information, we have }||w''|| = \Delta m + ||w'|| \\ 
+	\therefore ||\Delta w||^2  &= \left[ \Delta m + ||w'|| - ||w'|| \cdot \cos(\Delta D) \right]^2 + ||w'||^2\cdot (1-\cos ^2 \Delta D)\\
+	&= \left[\Delta m + ||w'||\cdot \color{red}{(1-\cos \Delta D)} \color{black}\right]^2 + ||w'||^2\cdot \color{red}{(1-\cos ^2 \Delta D)}
+	\end{align*}
+	
+	We assume $||\Delta w||$ is a constant just as the paper do, then we can see that as $||\Delta D||$ increase, the red part above will also increase (since $||\Delta w||$ are pretty small compared to $||w'||$, we can assume that $||\Delta D|| < \frac{\pi}{2}$). To keep the equation balanced, we need to make the first term smaller, which leads to a smaller $\Delta m$.
+
+	Thus, the constraint $||\Delta w||$ itself can lead to the negative slope pattern between the magnitude and direction of the updates. The paper uses gradient information which just make the derivation easier, but the negative slope can have nothing to do with the gradients.
+
+	We are skeptical about the paper's assumption that from the gradient we can gain insight into the negative slope pattern not only because of the above mathematical anlysis, but also because that 
+	\begin{itemize}
+		\item The gradient of LoRA gives no information about the magnitude and direction of the updates if we follow the DoRA analysis. Thus, how it end up with positive slope is still unclear.
+		\item The single-step negative correlation between the magnitude and direction of the updates has little to do with the multi-step training process, as in multiple steps, we can accumulate $||\Delta D||$ and $\Delta m$ simultaneously, which can lead to a positive slope pattern.
+	\end{itemize}
+
+	If the gradient information is not the key to the negative slope pattern, then what could be the reason? We think firstly, explicitly decompose the weight updates into magnitude and direction can help maybe just like ResNet that explicitly learn the residual and leads to better performance. Secondly, since the negative slope pattern is not actually due to the negative correlation but rather the independence of the magnitude and direction of the updates (which is what the paper says and we agree), then the pattern may be larger $||\Delta w||$ with larger $\Delta m$ and smaller $||\Delta w||$ with larger $\Delta D$, which needs further exploration in real training process.
+\end{document}

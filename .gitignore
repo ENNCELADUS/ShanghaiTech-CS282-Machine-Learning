@@ -6,6 +6,8 @@
 # LaTeX auxiliary files
 *.log
 *.aux
+*.bbl
+*.blg
 *.synctex.gz
 *synctex.gz
 *.out
@@ -16,8 +18,16 @@
 *.fdb_latexmk
 *.dvi
 
-# PDF files (if you don't want to track them)
-# *.pdf
+# Do not track PDFs, archives, or model checkpoints
+*.pdf
+*.zip
+*.pth
+*.pt
+*.h5
+*.safetensors
+*.bin
+*.onnx
+*.pkl
 
 # Editor and IDE files
 .vscode/
@@ -31,4 +41,4 @@ __pycache__/
 *.py[cod]
 *$py.class
 node_modules/
-.ipynb_checkpoints/ 
+.ipynb_checkpoints/
